@@ -1,8 +1,8 @@
 # Engenharia Viva: Interactive Software Engineering Lab
 
-> **PT-BR**: Laboratório interativo em 3D (Next.js 16, Three.js e PostgreSQL/Neon) com **10 princípios fundamentais de Engenharia de Software**. Cada módulo reúne simulação *Com vs. Sem*, diagrama animado próprio, telemetria real, código fonte comentável e casos reais de portfólio.
+> **PT-BR**: Laboratório interativo em 3D (Next.js 16, Three.js e PostgreSQL/Neon) com **10 princípios fundamentais de Engenharia de Software**. Cada módulo reúne simulação *Com vs. Sem*, diagrama animado próprio, telemetria real, casos de produção e leitura do código fonte.
 >
-> **EN**: An interactive 3D engineering sandbox (Next.js 16, Three.js, and PostgreSQL/Neon) covering **10 core Software Engineering principles**. Each lab pairs *With vs. Without* controls, a dedicated animated flow diagram, real telemetry, source code inspection, and portfolio case studies.
+> **EN**: An interactive 3D engineering sandbox (Next.js 16, Three.js, and PostgreSQL/Neon) covering **10 core Software Engineering principles**. Each lab pairs *With vs. Without* controls, a dedicated animated flow diagram, real telemetry, production scenarios, and source code inspection.
 
 ---
 
@@ -89,16 +89,6 @@ The database layer fits comfortably inside **NeonDB Free Tier quotas** (100 CU-h
 
 ---
 
-## Customizing Portfolio Cases
-
-Every lab includes an **"In my portfolio" / "No meu portfólio"** drawer. Edit your own projects, metrics, stack tags, and GitHub or live URLs (in PT and EN) inside:
-
-```text
-src/content/portfolio-cases.ts
-```
-
----
-
 ## Project Structure
 
 ```text
@@ -112,11 +102,10 @@ src/
 ├── components/
 │   ├── flow-diagrams/         # 10 dedicated animated Sem vs. Com SVG topologies
 │   ├── Label3D.tsx            # WebGL 3D billboard labels
-│   └── ...                    # Floating Navbar, Command Palette (Cmd+K), Portfolio Drawer
+│   └── ...                    # Floating Navbar and Command Palette (Cmd+K)
 ├── core/
 │   ├── principles/            # Catalog, bilingual lab guides, and flow diagram specs
 │   └── engines/               # Pure, unit-tested engineering algorithms
 ├── infra/db/                  # Drizzle schema, Neon/pg dual client, 50k seed, and fallback store
-├── content/                   # Bilingual portfolio case studies (portfolio-cases.ts)
 └── features/                  # Landing View, 3D Architecture Hub, and all 10 interactive labs
 ```
