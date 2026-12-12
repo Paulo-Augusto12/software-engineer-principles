@@ -1,0 +1,21 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: sep-lab-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: sep_user
+      POSTGRES_PASSWORD: sep_password
+      POSTGRES_DB: sep_lab
+    ports:
+      - "5432:5432"
+    volumes:
+      - sep_pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U sep_user -d sep_lab"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  sep_pg_data:
