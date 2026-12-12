@@ -5,10 +5,10 @@ import dynamic from "next/dynamic";
 import Link from "next/link";
 import {
   ArrowRight,
-  Briefcase,
   CaretDown,
   ChartLineUp,
   CheckCircle,
+  Code,
   Cube,
   Database,
   SlidersHorizontal,
@@ -55,7 +55,7 @@ const LivingArchitectureCanvas = dynamic(
   }
 );
 
-const BENEFIT_ICONS = [SlidersHorizontal, ChartLineUp, Cube, Briefcase] as const;
+const BENEFIT_ICONS = [SlidersHorizontal, ChartLineUp, Cube, Code] as const;
 
 const SECTOR_STRESS_DIAGNOSTIC: Record<
   SectorId,

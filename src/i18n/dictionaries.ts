@@ -29,7 +29,7 @@ export const DICTIONARIES = {
         "segura um sistema sob pressão",
       ],
       heroSubtitle:
-        "Um laboratório aberto com 10 princípios que sustentam aplicações em produção. Quebre o banco, sature a API, derrube servidores em 3D e confira onde apliquei cada decisão no meu portfólio.",
+        "Um laboratório aberto com 10 princípios que sustentam aplicações em produção. Quebre o banco, sature a API, derrube servidores em 3D e leia o código que resolve cada gargalo.",
       primaryCta: "Abrir laboratórios",
       proofLine:
         "10 laboratórios interativos · 50.000 linhas em PostgreSQL · 9 testes Vitest passando · roda sem cadastro",
@@ -71,9 +71,9 @@ export const DICTIONARIES = {
             "A cena em Three.js não é decoração: pacotes desviam no rate limit, nós caem quando você clica neles e a fila acumula sob pico.",
         },
         {
-          title: "Ligação direta com projetos do portfólio",
+          title: "Diagramas passo a passo e código aberto",
           detail:
-            "Cada laboratório abre um painel dedicado mostrando contexto, problema, decisão técnica e resultado obtido em projetos reais.",
+            "Além da cena 3D, cada laboratório traz um fluxo animado próprio, exemplos de produção e o código real com trade offs.",
         },
       ],
       taglineReveal:
@@ -94,9 +94,9 @@ export const DICTIONARIES = {
         },
         {
           step: "03",
-          title: "Abra o código e o case real",
+          title: "Leia o diagrama e o código fonte",
           detail:
-            "Alterne para a aba Raio X do código, confira os trade offs e abra o painel No meu portfólio.",
+            "Acompanhe o fluxo animado de 1 a 5, confira cenários de produção e abra a aba Raio X do código.",
         },
       ],
       catalogTitle: "Os 5 setores e 10 laboratórios",
@@ -132,8 +132,8 @@ export const DICTIONARIES = {
           a: "Sim. Cada cena carrega sob demanda por rota com DPR limitado e existe alternância para esquema 2D no mapa principal, além de respeito automático à preferência de movimento reduzido do sistema.",
         },
         {
-          q: "Onde encontro os casos reais em que você usou cada princípio?",
-          a: "Dentro de qualquer laboratório, clique no botão No meu portfólio no topo direito. Todo o conteúdo fica centralizado no arquivo src/content/portfolio-cases.ts em português e inglês.",
+          q: "Consigo entender os conceitos mesmo sem conhecer a cena 3D?",
+          a: "Sim. Cada laboratório inclui um diagrama animado exclusivo comparando o fluxo sem e com o princípio, uma legenda visual da cena 3D, explicação direta do funcionamento e três cenários reais de produção.",
         },
         {
           q: "Que testes automatizados acompanham o repositório?",
@@ -158,7 +158,6 @@ export const DICTIONARIES = {
     lab: {
       backToHub: "Mapa 3D",
       backToOverview: "Início",
-      portfolioBtn: "No meu portfólio",
       tabSimulator: "Laboratório interativo",
       tabCode: "Raio X do código e trade offs",
       whenToUse: "Quando aplicar",
@@ -166,15 +165,6 @@ export const DICTIONARIES = {
       codeLocation: "Arquivo real no repositório",
       prevLab: "Anterior",
       nextLab: "Próximo",
-      portfolioDrawerTitle: "Onde apliquei no portfólio",
-      portfolioDrawerSub:
-        "Exemplos reais de uso deste princípio, editáveis em src/content/portfolio-cases.ts.",
-      placeholderNote:
-        "Modelo inicial pronto para preencher com seus projetos em src/content/portfolio-cases.ts",
-      context: "Contexto",
-      problem: "Problema",
-      solution: "Decisão técnica",
-      impact: "Resultado medido",
     },
     footer: {
       tagline: "Engenharia Viva · Laboratório interativo de arquitetura",
@@ -212,7 +202,7 @@ export const DICTIONARIES = {
         "holds a system under pressure",
       ],
       heroSubtitle:
-        "An open lab covering 10 principles that keep production software upright. Stress the database, flood the API, knock 3D servers offline, and inspect where I applied each pattern in my portfolio.",
+        "An open lab covering 10 principles that keep production software upright. Stress the database, flood the API, knock 3D servers offline, and inspect the exact code behind each safeguard.",
       primaryCta: "Open interactive labs",
       proofLine:
         "10 interactive labs · 50,000 PostgreSQL rows · 9 passing Vitest suites · runs with no account",
@@ -254,9 +244,9 @@ export const DICTIONARIES = {
             "The Three.js stage isn't ornament: throttled traffic ricochets off the gate, servers drop when clicked, and queues back up under spikes.",
         },
         {
-          title: "Mapped directly to portfolio projects",
+          title: "Step by step diagrams and real source code",
           detail:
-            "Each lab opens a drawer showing the context, bottleneck, technical decision, and measured outcome from real work.",
+            "Alongside the 3D scene, every lab pairs a dedicated animated flow diagram, real production scenarios, and inspectable code.",
         },
       ],
       taglineReveal:
@@ -277,9 +267,9 @@ export const DICTIONARIES = {
         },
         {
           step: "03",
-          title: "Audit the code and case study",
+          title: "Read the diagram and source code",
           detail:
-            "Switch to the Code X Ray tab to check trade offs, then open the In my portfolio drawer.",
+            "Walk through the 5 step animated flow, review production cases, and open the Code X Ray tab.",
         },
       ],
       catalogTitle: "5 architecture layers and 10 labs",
@@ -315,8 +305,8 @@ export const DICTIONARIES = {
           a: "Yes. Every WebGL scene lazy loads per route with clamped pixel ratios, the main map includes a 2D schematic toggle, and animations respect reduced motion preferences.",
         },
         {
-          q: "Where do I see how each principle connects to real portfolio work?",
-          a: "Inside any lab, select the In my portfolio button in the top right header. All entries live in src/content/portfolio-cases.ts in both Portuguese and English.",
+          q: "Can I follow each concept without interpreting the 3D scene alone?",
+          a: "Yes. Every lab includes a dedicated animated diagram comparing the naive and hardened flows, a 3D visual legend, a plain explanation of how it works, and three real production scenarios.",
         },
         {
           q: "What automated tests come with the repository?",
@@ -341,7 +331,6 @@ export const DICTIONARIES = {
     lab: {
       backToHub: "3D Map",
       backToOverview: "Overview",
-      portfolioBtn: "In my portfolio",
       tabSimulator: "Interactive lab",
       tabCode: "Code X Ray and trade offs",
       whenToUse: "When to apply",
@@ -349,15 +338,6 @@ export const DICTIONARIES = {
       codeLocation: "Source file in repository",
       prevLab: "Previous",
       nextLab: "Next",
-      portfolioDrawerTitle: "Where I applied this in my portfolio",
-      portfolioDrawerSub:
-        "Real world examples for this principle, editable inside src/content/portfolio-cases.ts.",
-      placeholderNote:
-        "Starter template ready to fill with your projects inside src/content/portfolio-cases.ts",
-      context: "Context",
-      problem: "Problem",
-      solution: "Technical decision",
-      impact: "Measured outcome",
     },
     footer: {
       tagline: "Living Engineering · Interactive software architecture lab",

@@ -6,7 +6,6 @@ import {
   ArrowLeft,
   ArrowRight,
   BookOpen,
-  Briefcase,
   CheckCircle,
   Code,
   Compass,
@@ -24,7 +23,6 @@ import {
 import { LAB_GUIDES } from "@/core/principles/lab-guides";
 import { pickText, type Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
-import { PortfolioDrawer } from "@/components/PortfolioDrawer";
 import { VisualFlowDiagram } from "@/components/VisualFlowDiagram";
 import { cn } from "@/lib/cn";
 
@@ -39,7 +37,6 @@ export function LabShell({ locale, principle, children }: LabShellProps) {
   const sector = getSectorById(principle.sectorId);
   const guide = LAB_GUIDES[principle.slug];
   const [activeTab, setActiveTab] = useState<"lab" | "code">("lab");
-  const [portfolioOpen, setPortfolioOpen] = useState(false);
 
   const currentIndex = PRINCIPLES.findIndex((p) => p.slug === principle.slug);
   const prevPrinciple =
@@ -50,8 +47,8 @@ export function LabShell({ locale, principle, children }: LabShellProps) {
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
-      {/* Top Breadcrumb + Portfolio CTA */}
-      <div className="flex flex-wrap items-start justify-between gap-4 border-b border-[#313131] pb-6">
+      {/* Top Breadcrumb and Lab Header */}
+      <div className="border-b border-[#313131] pb-6">
         <div className="max-w-[680px] space-y-2">
           <div className="caption-4 flex flex-wrap items-center gap-2 font-mono text-zinc-400">
             <Link
@@ -85,15 +82,6 @@ export function LabShell({ locale, principle, children }: LabShellProps) {
             {pickText(principle.whyItMatters, locale)}
           </p>
         </div>
-
-        <button
-          type="button"
-          onClick={() => setPortfolioOpen(true)}
-          className="button-sm focus-ring inline-flex items-center gap-2 rounded-lg bg-white px-3 py-2 text-[#000000] transition-[transform,background-color] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-zinc-200 active:scale-[0.98]"
-        >
-          <Briefcase size={16} weight="bold" />
-          <span>{dict.lab.portfolioBtn}</span>
-        </button>
       </div>
 
       {/* Mode Tabs + Prev / Next Navigation */}
@@ -245,23 +233,13 @@ export function LabShell({ locale, principle, children }: LabShellProps) {
 
             {/* 3. When this matters in real production systems */}
             <section className="surface-card rounded-2xl p-6">
-              <div className="flex flex-wrap items-center justify-between gap-4">
-                <div className="flex items-center gap-2 text-white">
-                  <Compass size={20} weight="regular" />
-                  <h2 className="title-1">
-                    {isPt
-                      ? "Quando isso faz diferença em casos reais"
-                      : "Where this matters in real production systems"}
-                  </h2>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => setPortfolioOpen(true)}
-                  className="button-sm focus-ring inline-flex items-center gap-2 rounded-lg bg-white px-3 py-2 text-[#000000] transition-colors duration-300 hover:bg-zinc-200 active:scale-[0.98]"
-                >
-                  <Briefcase size={16} weight="bold" />
-                  <span>{dict.lab.portfolioBtn}</span>
-                </button>
+              <div className="flex items-center gap-2 text-white">
+                <Compass size={20} weight="regular" />
+                <h2 className="title-1">
+                  {isPt
+                    ? "Quando isso faz diferença em casos reais"
+                    : "Where this matters in real production systems"}
+                </h2>
               </div>
 
               <div className="mt-6 grid gap-4 md:grid-cols-3">
@@ -335,15 +313,6 @@ export function LabShell({ locale, principle, children }: LabShellProps) {
           </div>
         )}
       </div>
-
-      <PortfolioDrawer
-        locale={locale}
-        principleSlug={principle.slug}
-        principleName={pickText(principle.name, locale)}
-        accentHex={principle.accentHex}
-        open={portfolioOpen}
-        onClose={() => setPortfolioOpen(false)}
-      />
     </div>
   );
 }
