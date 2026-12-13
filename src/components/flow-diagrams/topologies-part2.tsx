@@ -12,14 +12,15 @@ export function UxArchitectureTopology({ locale, animate, activeStep }: Topology
   return (
     <div className="space-y-4">
       {/* WITHOUT: Slow sequential staircase waterfall */}
-      <div className="rounded-xl border border-[#313131] bg-[#131209] p-4">
-        <div className="mb-2 flex items-center justify-between">
+      <div className="rounded-xl border border-[#313131] bg-[#131209] p-3 sm:p-4">
+        <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
           <span className="title-4 text-amber-300">
             {pt ? "Sem Arquitetura de UX · Cascata bloqueante (Waterfall)" : "Without UX Architecture · Blocking Waterfall"}
           </span>
           <span className="caption-5 font-mono text-rose-400">LCP 2.8s · CLS 0.28</span>
         </div>
-        <svg viewBox="0 0 820 190" className="h-auto w-full" role="img" aria-label="Blocking waterfall">
+        <div className="overflow-x-auto pb-1">
+        <svg viewBox="0 0 820 190" className="h-auto w-full min-w-[580px]" role="img" aria-label="Blocking waterfall">
           {/* Timeline bar */}
           <line x1="60" y1="158" x2="760" y2="158" stroke="#313131" strokeWidth="2" />
           <text x="60" y="176" fill="#71717a" fontSize="11" fontFamily="var(--font-geist-mono), monospace">0ms</text>
@@ -36,17 +37,19 @@ export function UxArchitectureTopology({ locale, animate, activeStep }: Topology
           <PillBox x={520} y={116} label="3. API Fetch" tone="bad" width={128} height={24} />
           <PillBox x={700} y={116} label="4. Paint + Jump" tone="bad" width={124} height={26} />
         </svg>
+        </div>
       </div>
 
       {/* WITH: 3 Parallel Streaming SSR + Suspense lanes + Optimistic Spark */}
-      <div className="rounded-xl border border-[#313131] bg-[#131209] p-4">
-        <div className="mb-2 flex items-center justify-between">
+      <div className="rounded-xl border border-[#313131] bg-[#131209] p-3 sm:p-4">
+        <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
           <span className="title-4 text-emerald-300">
             {pt ? "Com Streaming SSR + Optimistic UI · 3 faixas paralelas" : "With Streaming SSR + Optimistic UI · 3 parallel lanes"}
           </span>
           <span className="caption-5 font-mono text-emerald-300">LCP 0.9s · CLS 0.00 · INP 18ms</span>
         </div>
-        <svg viewBox="0 0 820 245" className="h-auto w-full" role="img" aria-label="Parallel streaming lanes">
+        <div className="overflow-x-auto pb-1">
+        <svg viewBox="0 0 820 245" className="h-auto w-full min-w-[580px]" role="img" aria-label="Parallel streaming lanes">
           {/* 3 parallel streaming rails entering browser */}
           <ConveyorTrack id="ux-lane-1" d="M 165 66 L 615 66" orbColor="#10b981" durationSec={1.6} orbCount={2} animate={animate} railWidth={10} />
           <ConveyorTrack id="ux-lane-2" d="M 165 118 L 615 118" orbColor="#10b981" durationSec={2.3} orbCount={2} animate={animate} railWidth={10} />
@@ -64,6 +67,7 @@ export function UxArchitectureTopology({ locale, animate, activeStep }: Topology
             {pt ? "Usuário já lê e interage enquanto blocos secundários chegam em paralelo" : "Users read and click immediately while secondary blocks stream in parallel"}
           </text>
         </svg>
+        </div>
       </div>
     </div>
   );
@@ -77,14 +81,15 @@ export function LoadBalancingTopology({ locale, animate, activeStep }: TopologyP
 
   return (
     <div className="space-y-4">
-      <div className="rounded-xl border border-[#313131] bg-[#131209] p-4">
-        <div className="mb-2 flex items-center justify-between">
+      <div className="rounded-xl border border-[#313131] bg-[#131209] p-3 sm:p-4">
+        <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
           <span className="title-4 text-rose-300">
             {pt ? "Sem Load Balancer · Ponto único de falha (SPOF)" : "Without Load Balancer · Single Point of Failure"}
           </span>
           <span className="caption-5 font-mono text-rose-400">HTTP 503</span>
         </div>
-        <svg viewBox="0 0 820 150" className="h-auto w-full" role="img" aria-label="Single point of failure">
+        <div className="overflow-x-auto pb-1">
+        <svg viewBox="0 0 820 150" className="h-auto w-full min-w-[580px]" role="img" aria-label="Single point of failure">
           <ConveyorTrack id="lb-wo" d="M 165 84 L 460 84" orbColor="#f43f5e" durationSec={2.0} orbCount={3} animate={animate} />
           {/* Broken gap */}
           <line x1="485" y1="70" x2="515" y2="98" stroke="#f43f5e" strokeWidth="3" />
@@ -97,17 +102,19 @@ export function LoadBalancingTopology({ locale, animate, activeStep }: TopologyP
             {pt ? "1 servidor cai → 100% dos usuários fora do ar" : "1 server goes down → 100% of users hit 503"}
           </text>
         </svg>
+        </div>
       </div>
 
       {/* WITH: 1-to-3 Curved Fan-Out bypassing offline node #3 */}
-      <div className="rounded-xl border border-[#313131] bg-[#131209] p-4">
-        <div className="mb-2 flex items-center justify-between">
+      <div className="rounded-xl border border-[#313131] bg-[#131209] p-3 sm:p-4">
+        <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
           <span className="title-4 text-emerald-300">
             {pt ? "Com Load Balancer · Fan out paralelo + Failover automático" : "With Load Balancer · Parallel fan out + Automatic failover"}
           </span>
           <span className="caption-5 font-mono text-emerald-300">0% downtime</span>
         </div>
-        <svg viewBox="0 0 820 270" className="h-auto w-full" role="img" aria-label="Load balancer fan out">
+        <div className="overflow-x-auto pb-1">
+        <svg viewBox="0 0 820 270" className="h-auto w-full min-w-[580px]" role="img" aria-label="Load balancer fan out">
           {/* Incoming -> Balancer */}
           <ConveyorTrack id="lb-in" d="M 155 135 L 320 135" orbColor="#ffffff" durationSec={1.6} orbCount={2} animate={animate} />
 
@@ -131,6 +138,7 @@ export function LoadBalancingTopology({ locale, animate, activeStep }: TopologyP
             {pt ? "Health Check remove API 03 da rotação automaticamente" : "Health Check pulls API 03 out of rotation automatically"}
           </text>
         </svg>
+        </div>
       </div>
     </div>
   );
@@ -144,14 +152,15 @@ export function MessagingTopology({ locale, animate, activeStep }: TopologyProps
 
   return (
     <div className="space-y-4">
-      <div className="rounded-xl border border-[#313131] bg-[#131209] p-4">
-        <div className="mb-2 flex items-center justify-between">
+      <div className="rounded-xl border border-[#313131] bg-[#131209] p-3 sm:p-4">
+        <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
           <span className="title-4 text-rose-300">
             {pt ? "Sem fila · Congestionamento síncrono na rota HTTP" : "Without queue · Synchronous HTTP traffic jam"}
           </span>
           <span className="caption-5 font-mono text-rose-400">504 Gateway Timeout</span>
         </div>
-        <svg viewBox="0 0 820 150" className="h-auto w-full" role="img" aria-label="Synchronous bottleneck">
+        <div className="overflow-x-auto pb-1">
+        <svg viewBox="0 0 820 150" className="h-auto w-full min-w-[580px]" role="img" aria-label="Synchronous bottleneck">
           <ConveyorTrack id="msg-wo" d="M 165 86 L 645 86" orbColor="#f43f5e" durationSec={6.5} orbCount={6} animate={animate} />
           <StationNode x={100} y={82} label="15 JOBS" icon="user" tone="bad" />
           <StationNode x={705} y={82} label="HTTP BLOCKED" icon="server" tone="bad" width={130} />
@@ -159,17 +168,19 @@ export function MessagingTopology({ locale, animate, activeStep }: TopologyProps
             {pt ? "Cada relatório trava o servidor por segundos enquanto a fila acumula na rede" : "Each heavy job holds the HTTP thread while requests pile up and time out"}
           </text>
         </svg>
+        </div>
       </div>
 
       {/* WITH: Instant 202 return loop + Broker buffer + 3 parallel Workers + DLQ chute */}
-      <div className="rounded-xl border border-[#313131] bg-[#131209] p-4">
-        <div className="mb-2 flex items-center justify-between">
+      <div className="rounded-xl border border-[#313131] bg-[#131209] p-3 sm:p-4">
+        <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
           <span className="title-4 text-emerald-300">
             {pt ? "Com Mensageria · 202 imediato + Buffer + 3 Workers + DLQ" : "With Messaging · Instant 202 + Queue Buffer + 3 Workers + DLQ"}
           </span>
           <span className="caption-5 font-mono text-emerald-300">24 ms API · Async</span>
         </div>
-        <svg viewBox="0 0 820 280" className="h-auto w-full" role="img" aria-label="Async queue and workers">
+        <div className="overflow-x-auto pb-1">
+        <svg viewBox="0 0 820 280" className="h-auto w-full min-w-[580px]" role="img" aria-label="Async queue and workers">
           {/* Producer -> Broker */}
           <ConveyorTrack id="msg-enq" d="M 155 120 L 315 120" orbColor="#10b981" durationSec={1.6} orbCount={2} animate={animate} />
           {/* Fast 202 Accepted return arc right back to client */}
@@ -199,6 +210,7 @@ export function MessagingTopology({ locale, animate, activeStep }: TopologyProps
             {pt ? "Mensagens venenosas isoladas sem travar os workers" : "Poison payloads isolated without stalling workers"}
           </text>
         </svg>
+        </div>
       </div>
     </div>
   );
@@ -212,14 +224,15 @@ export function TestingTopology({ locale, animate, activeStep }: TopologyProps) 
 
   return (
     <div className="space-y-4">
-      <div className="rounded-xl border border-[#313131] bg-[#131209] p-4">
-        <div className="mb-2 flex items-center justify-between">
+      <div className="rounded-xl border border-[#313131] bg-[#131209] p-3 sm:p-4">
+        <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
           <span className="title-4 text-rose-300">
             {pt ? "Sem testes · Regressão passa direto para produção" : "Without tests · Regression ships straight to prod"}
           </span>
           <span className="caption-5 font-mono text-rose-400">0 checkpoints</span>
         </div>
-        <svg viewBox="0 0 820 145" className="h-auto w-full" role="img" aria-label="Unchecked bug">
+        <div className="overflow-x-auto pb-1">
+        <svg viewBox="0 0 820 145" className="h-auto w-full min-w-[580px]" role="img" aria-label="Unchecked bug">
           <ConveyorTrack id="tst-wo" d="M 165 82 L 650 82" orbColor="#f43f5e" durationSec={2.4} orbCount={2} animate={animate} />
           <StationNode x={100} y={78} label="COMMIT BUG" icon="user" tone="bad" />
           <StationNode x={705} y={78} label="PROD BROKEN" icon="server" tone="bad" width={128} />
@@ -227,17 +240,19 @@ export function TestingTopology({ locale, animate, activeStep }: TopologyProps) 
             {pt ? "Bug silencioso no cálculo de desconto só é notado pelo cliente final" : "Silent discount bug goes unnoticed until real customers hit checkout"}
           </text>
         </svg>
+        </div>
       </div>
 
       {/* WITH: 3 vertical checkpoint gates intercepting different bug classes */}
-      <div className="rounded-xl border border-[#313131] bg-[#131209] p-4">
-        <div className="mb-2 flex items-center justify-between">
+      <div className="rounded-xl border border-[#313131] bg-[#131209] p-3 sm:p-4">
+        <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
           <span className="title-4 text-emerald-300">
             {pt ? "Com Pirâmide de Testes · 3 barreiras interceptam bugs por camada" : "With Testing Pyramid · 3 checkpoint gates intercept bugs by tier"}
           </span>
           <span className="caption-5 font-mono text-emerald-300">Unit → Integration → E2E</span>
         </div>
-        <svg viewBox="0 0 820 265" className="h-auto w-full" role="img" aria-label="Testing checkpoint gates">
+        <div className="overflow-x-auto pb-1">
+        <svg viewBox="0 0 820 265" className="h-auto w-full min-w-[580px]" role="img" aria-label="Testing checkpoint gates">
           {/* Clean build track passing all 3 gates */}
           <ConveyorTrack id="tst-clean" d="M 145 104 L 665 104" orbColor="#10b981" durationSec={3.0} orbCount={2} animate={animate} />
 
@@ -269,6 +284,7 @@ export function TestingTopology({ locale, animate, activeStep }: TopologyProps) 
             {pt ? "Valida navegador" : "Verifies browser"}
           </text>
         </svg>
+        </div>
       </div>
     </div>
   );
@@ -282,14 +298,15 @@ export function DevOpsTopology({ locale, animate, activeStep }: TopologyProps) {
 
   return (
     <div className="space-y-4">
-      <div className="rounded-xl border border-[#313131] bg-[#131209] p-4">
-        <div className="mb-2 flex items-center justify-between">
+      <div className="rounded-xl border border-[#313131] bg-[#131209] p-3 sm:p-4">
+        <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
           <span className="title-4 text-rose-300">
             {pt ? "Sem DevOps · Deploy Recreate com janela de indisponibilidade" : "Without DevOps · Recreate deploy with outage window"}
           </span>
           <span className="caption-5 font-mono text-rose-400">48s downtime</span>
         </div>
-        <svg viewBox="0 0 820 145" className="h-auto w-full" role="img" aria-label="Recreate downtime">
+        <div className="overflow-x-auto pb-1">
+        <svg viewBox="0 0 820 145" className="h-auto w-full min-w-[580px]" role="img" aria-label="Recreate downtime">
           <ConveyorTrack id="dev-wo-l" d="M 150 82 L 320 82" orbColor="#a1a1aa" durationSec={2.4} orbCount={1} animate={animate} />
           {/* Red outage gap */}
           <rect x="335" y="56" width="150" height="52" rx="8" fill="#2a0f16" stroke="#f43f5e" strokeWidth="1.8" strokeDasharray="5 4" />
@@ -301,17 +318,19 @@ export function DevOpsTopology({ locale, animate, activeStep }: TopologyProps) {
           <PillBox x={100} y={82} label="v1.4.2 STOP" tone="neutral" width={110} />
           <PillBox x={715} y={82} label="v1.5.0 BUG" tone="bad" width={116} />
         </svg>
+        </div>
       </div>
 
       {/* WITH: CI Pipeline Rail -> Canary Router splitting Blue (90%) & Green (10%) + Instant Rollback Arc */}
-      <div className="rounded-xl border border-[#313131] bg-[#131209] p-4">
-        <div className="mb-2 flex items-center justify-between">
+      <div className="rounded-xl border border-[#313131] bg-[#131209] p-3 sm:p-4">
+        <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
           <span className="title-4 text-emerald-300">
             {pt ? "Com CI/CD + Canary · Tráfego dividido + Rollback em 4 segundos" : "With CI/CD + Canary · Split traffic + 4 second Rollback"}
           </span>
           <span className="caption-5 font-mono text-emerald-300">0s downtime · MTTR 4s</span>
         </div>
-        <svg viewBox="0 0 820 270" className="h-auto w-full" role="img" aria-label="Canary blue green deployment">
+        <div className="overflow-x-auto pb-1">
+        <svg viewBox="0 0 820 270" className="h-auto w-full min-w-[580px]" role="img" aria-label="Canary blue green deployment">
           {/* Left CI pipeline steps */}
           <ConveyorTrack id="dev-ci" d="M 105 132 L 395 132" orbColor="#10b981" durationSec={2.4} orbCount={2} animate={animate} railWidth={10} />
 
@@ -338,6 +357,7 @@ export function DevOpsTopology({ locale, animate, activeStep }: TopologyProps) {
             {pt ? "Se a sonda detectar erro em 10%, o tráfego volta para Blue sem queda" : "If probes flag errors in 10%, traffic snaps back to Blue with zero outage"}
           </text>
         </svg>
+        </div>
       </div>
     </div>
   );

@@ -19,14 +19,15 @@ export function IndexingTopology({ locale, animate, activeStep }: TopologyProps)
   return (
     <div className="space-y-4">
       {/* WITHOUT: Full sequential scan sweeping 10 disk pages linearly */}
-      <div className="rounded-xl border border-[#313131] bg-[#131209] p-4">
-        <div className="mb-2 flex items-center justify-between">
+      <div className="rounded-xl border border-[#313131] bg-[#131209] p-3 sm:p-4">
+        <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
           <span className="title-4 text-rose-300">
             {pt ? "Sem índice · Varredura sequencial (Seq Scan)" : "Without index · Sequential Scan"}
           </span>
           <span className="caption-5 font-mono text-zinc-500">O(N) · 50.000 rows</span>
         </div>
-        <svg viewBox="0 0 820 185" className="h-auto w-full" role="img" aria-label="Sequential scan">
+        <div className="overflow-x-auto pb-1">
+        <svg viewBox="0 0 820 185" className="h-auto w-full min-w-[580px]" role="img" aria-label="Sequential scan">
           <ConveyorTrack
             id="idx-wo-sweep"
             d="M 165 102 L 735 102"
@@ -74,17 +75,19 @@ export function IndexingTopology({ locale, animate, activeStep }: TopologyProps)
             P1 → P2 → P3 → P4 → P5 → P6 → P7 → P8 → P9 (match)
           </text>
         </svg>
+        </div>
       </div>
 
       {/* WITH: True 3-Level Branching B-Tree */}
-      <div className="rounded-xl border border-[#313131] bg-[#131209] p-4">
-        <div className="mb-2 flex items-center justify-between">
+      <div className="rounded-xl border border-[#313131] bg-[#131209] p-3 sm:p-4">
+        <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
           <span className="title-4 text-emerald-300">
             {pt ? "Com índice · Árvore B Tree (3 saltos diretos)" : "With index · B Tree lookup (3 direct hops)"}
           </span>
           <span className="caption-5 font-mono text-zinc-500">O(log N) · 3 hops</span>
         </div>
-        <svg viewBox="0 0 820 300" className="h-auto w-full" role="img" aria-label="B Tree index descent">
+        <div className="overflow-x-auto pb-1">
+        <svg viewBox="0 0 820 300" className="h-auto w-full min-w-[580px]" role="img" aria-label="B Tree index descent">
           {/* Dimmed inactive branches */}
           <path d="M 410 74 L 220 150 M 410 74 L 600 150 M 220 150 L 140 238 M 220 150 L 290 238 M 600 150 L 530 238 M 600 150 L 680 238" fill="none" stroke="#272727" strokeWidth="2.5" />
 
@@ -123,6 +126,7 @@ export function IndexingTopology({ locale, animate, activeStep }: TopologyProps)
             {pt ? "99% das páginas nunca são lidas" : "99% of disk pages are never touched"}
           </text>
         </svg>
+        </div>
       </div>
     </div>
   );
@@ -136,14 +140,15 @@ export function CachingTopology({ locale, animate, activeStep }: TopologyProps) 
 
   return (
     <div className="space-y-4">
-      <div className="rounded-xl border border-[#313131] bg-[#131209] p-4">
-        <div className="mb-2 flex items-center justify-between">
+      <div className="rounded-xl border border-[#313131] bg-[#131209] p-3 sm:p-4">
+        <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
           <span className="title-4 text-amber-300">
             {pt ? "Sem cache · Toda requisição percorre até o banco" : "Without cache · Every request hits Origin DB"}
           </span>
           <span className="caption-5 font-mono text-zinc-500">~185 ms / req</span>
         </div>
-        <svg viewBox="0 0 820 175" className="h-auto w-full" role="img" aria-label="Uncached flow">
+        <div className="overflow-x-auto pb-1">
+        <svg viewBox="0 0 820 175" className="h-auto w-full min-w-[580px]" role="img" aria-label="Uncached flow">
           <ConveyorTrack
             id="cache-wo-loop"
             d="M 160 88 L 660 88 Q 700 88 700 116 Q 700 144 660 144 L 160 144 Q 120 144 120 116 L 120 96"
@@ -160,16 +165,18 @@ export function CachingTopology({ locale, animate, activeStep }: TopologyProps) 
             {pt ? "Agregação pesada recomputada do zero em cada acesso" : "Expensive aggregation recomputed from scratch on every visit"}
           </text>
         </svg>
+        </div>
       </div>
 
-      <div className="rounded-xl border border-[#313131] bg-[#131209] p-4">
-        <div className="mb-2 flex items-center justify-between">
+      <div className="rounded-xl border border-[#313131] bg-[#131209] p-3 sm:p-4">
+        <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
           <span className="title-4 text-emerald-300">
             {pt ? "Com Cache Aside · Rebote ultrarrápido na RAM + TTL" : "With Cache Aside · Fast RAM short circuit + TTL"}
           </span>
           <span className="caption-5 font-mono text-zinc-500">&lt; 1 ms HIT</span>
         </div>
-        <svg viewBox="0 0 820 260" className="h-auto w-full" role="img" aria-label="Cache aside short circuit">
+        <div className="overflow-x-auto pb-1">
+        <svg viewBox="0 0 820 260" className="h-auto w-full min-w-[580px]" role="img" aria-label="Cache aside short circuit">
           {/* Fast HIT tight oval loop between User & Cache */}
           <ConveyorTrack
             id="cache-hit-loop"
@@ -207,6 +214,7 @@ export function CachingTopology({ locale, animate, activeStep }: TopologyProps) 
             {pt ? "Só vai ao banco quando a chave expira (TTL) ou é invalidada" : "Only hits DB when TTL expires or key is invalidated"}
           </text>
         </svg>
+        </div>
       </div>
     </div>
   );
@@ -220,14 +228,15 @@ export function IdempotencyTopology({ locale, animate, activeStep }: TopologyPro
 
   return (
     <div className="space-y-4">
-      <div className="rounded-xl border border-[#313131] bg-[#131209] p-4">
-        <div className="mb-2 flex items-center justify-between">
+      <div className="rounded-xl border border-[#313131] bg-[#131209] p-3 sm:p-4">
+        <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
           <span className="title-4 text-rose-300">
             {pt ? "Sem idempotência · 3 retries gravam 3 cobranças" : "Without idempotency · 3 retries create 3 charges"}
           </span>
           <span className="caption-5 font-mono text-rose-400">3x $149 = $447</span>
         </div>
-        <svg viewBox="0 0 820 195" className="h-auto w-full" role="img" aria-label="Duplicate charges">
+        <div className="overflow-x-auto pb-1">
+        <svg viewBox="0 0 820 195" className="h-auto w-full min-w-[580px]" role="img" aria-label="Duplicate charges">
           <ConveyorTrack id="idem-wo-1" d="M 165 62 L 620 62" orbColor="#f43f5e" durationSec={2.4} orbCount={1} animate={animate} railWidth={10} />
           <ConveyorTrack id="idem-wo-2" d="M 165 104 L 620 104" orbColor="#f43f5e" durationSec={2.4} orbCount={1} animate={animate} railWidth={10} />
           <ConveyorTrack id="idem-wo-3" d="M 165 146 L 620 146" orbColor="#f43f5e" durationSec={2.4} orbCount={1} animate={animate} railWidth={10} />
@@ -243,16 +252,18 @@ export function IdempotencyTopology({ locale, animate, activeStep }: TopologyPro
             {pt ? "Cada reenvio de timeout entra como uma nova compra independente" : "Each timeout retry is processed as a brand new purchase"}
           </text>
         </svg>
+        </div>
       </div>
 
-      <div className="rounded-xl border border-[#313131] bg-[#131209] p-4">
-        <div className="mb-2 flex items-center justify-between">
+      <div className="rounded-xl border border-[#313131] bg-[#131209] p-3 sm:p-4">
+        <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
           <span className="title-4 text-emerald-300">
             {pt ? "Com Idempotency Key · Retries desviam e devolvem recibo salvo" : "With Idempotency Key · Retries deflect and replay receipt"}
           </span>
           <span className="caption-5 font-mono text-emerald-300">1x $149 · 2 replayed</span>
         </div>
-        <svg viewBox="0 0 820 270" className="h-auto w-full" role="img" aria-label="Idempotent deduplication">
+        <div className="overflow-x-auto pb-1">
+        <svg viewBox="0 0 820 270" className="h-auto w-full min-w-[580px]" role="img" aria-label="Idempotent deduplication">
           {/* 3 incoming rails converging on the vertical Dedup Shield at x=360 */}
           <ConveyorTrack id="idem-in-1" d="M 155 82 Q 260 82 340 128" orbColor="#10b981" durationSec={2.6} orbCount={1} animate={animate} railWidth={10} />
           <ConveyorTrack id="idem-in-2" d="M 155 130 L 340 130" orbColor="#ffffff" durationSec={2.6} orbCount={1} animate={animate} railWidth={10} />
@@ -278,6 +289,7 @@ export function IdempotencyTopology({ locale, animate, activeStep }: TopologyPro
             {pt ? "Só o 1º grava" : "Only #1 writes"}
           </text>
         </svg>
+        </div>
       </div>
     </div>
   );
@@ -291,14 +303,15 @@ export function RateLimitTopology({ locale, animate, activeStep }: TopologyProps
 
   return (
     <div className="space-y-4">
-      <div className="rounded-xl border border-[#313131] bg-[#131209] p-4">
-        <div className="mb-2 flex items-center justify-between">
+      <div className="rounded-xl border border-[#313131] bg-[#131209] p-3 sm:p-4">
+        <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
           <span className="title-4 text-rose-300">
             {pt ? "Sem Rate Limit · Enxurrada atinge a API direto" : "Without Rate Limit · Burst floods Origin API"}
           </span>
           <span className="caption-5 font-mono text-rose-400">CPU 100%</span>
         </div>
-        <svg viewBox="0 0 820 155" className="h-auto w-full" role="img" aria-label="Unthrottled burst">
+        <div className="overflow-x-auto pb-1">
+        <svg viewBox="0 0 820 155" className="h-auto w-full min-w-[580px]" role="img" aria-label="Unthrottled burst">
           <ConveyorTrack id="rl-wo" d="M 165 88 L 650 88" orbColor="#f43f5e" durationSec={1.6} orbCount={6} animate={animate} />
           <StationNode x={100} y={84} label="BOT BURST" icon="user" tone="bad" />
           <StationNode x={705} y={84} label="API STALLED" icon="server" tone="bad" />
@@ -306,16 +319,18 @@ export function RateLimitTopology({ locale, animate, activeStep }: TopologyProps
             {pt ? "Sem comporta na borda, bots e scrapers esgotam conexões e banco" : "With no edge valve, scrapers and bots exhaust origin threads and DB"}
           </text>
         </svg>
+        </div>
       </div>
 
-      <div className="rounded-xl border border-[#313131] bg-[#131209] p-4">
-        <div className="mb-2 flex items-center justify-between">
+      <div className="rounded-xl border border-[#313131] bg-[#131209] p-3 sm:p-4">
+        <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
           <span className="title-4 text-emerald-300">
             {pt ? "Com Token Bucket · Bifurcação 200 OK vs. 429 Bloqueado" : "With Token Bucket · 200 OK pass vs. 429 rejection chute"}
           </span>
           <span className="caption-5 font-mono text-amber-300">X RateLimit Remaining</span>
         </div>
-        <svg viewBox="0 0 820 270" className="h-auto w-full" role="img" aria-label="Token bucket bifurcation">
+        <div className="overflow-x-auto pb-1">
+        <svg viewBox="0 0 820 270" className="h-auto w-full min-w-[580px]" role="img" aria-label="Token bucket bifurcation">
           {/* Incoming burst */}
           <ConveyorTrack id="rl-in" d="M 155 112 L 365 112" orbColor="#f59e0b" durationSec={1.9} orbCount={4} animate={animate} />
           {/* Allowed upper branch -> Healthy API */}
@@ -339,6 +354,7 @@ export function RateLimitTopology({ locale, animate, activeStep }: TopologyProps
             {pt ? "Sem ficha → 429 + Retry After" : "Empty → 429 + Retry After"}
           </text>
         </svg>
+        </div>
       </div>
     </div>
   );
@@ -352,14 +368,15 @@ export function MemoizationTopology({ locale, animate, activeStep }: TopologyPro
 
   return (
     <div className="space-y-4">
-      <div className="rounded-xl border border-[#313131] bg-[#131209] p-4">
-        <div className="mb-2 flex items-center justify-between">
+      <div className="rounded-xl border border-[#313131] bg-[#131209] p-3 sm:p-4">
+        <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
           <span className="title-4 text-rose-300">
             {pt ? "Sem memoização · Cascata de re-render em toda a árvore" : "Without memoization · Full tree render cascade"}
           </span>
           <span className="caption-5 font-mono text-rose-400">6/6 nodes re rendered</span>
         </div>
-        <svg viewBox="0 0 820 205" className="h-auto w-full" role="img" aria-label="Render cascade">
+        <div className="overflow-x-auto pb-1">
+        <svg viewBox="0 0 820 205" className="h-auto w-full min-w-[580px]" role="img" aria-label="Render cascade">
           <ConveyorTrack id="mem-wo-l" d="M 410 56 L 210 132" orbColor="#f43f5e" durationSec={2.2} orbCount={1} animate={animate} railWidth={9} />
           <ConveyorTrack id="mem-wo-r" d="M 410 56 L 590 122 L 490 176 M 590 122 L 590 176 M 590 122 L 690 176" orbColor="#f43f5e" durationSec={2.2} orbCount={2} animate={animate} railWidth={9} />
 
@@ -374,16 +391,18 @@ export function MemoizationTopology({ locale, animate, activeStep }: TopologyPro
             {pt ? "Estado trivial muda no topo e acorda a lista inteira" : "Trivial top state wakes up every expensive leaf row"}
           </text>
         </svg>
+        </div>
       </div>
 
-      <div className="rounded-xl border border-[#313131] bg-[#131209] p-4">
-        <div className="mb-2 flex items-center justify-between">
+      <div className="rounded-xl border border-[#313131] bg-[#131209] p-3 sm:p-4">
+        <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
           <span className="title-4 text-emerald-300">
             {pt ? "Com React.memo + useMemo · Barreira isola a subárvore cara" : "With React.memo + useMemo · Firewall isolates heavy subtree"}
           </span>
           <span className="caption-5 font-mono text-emerald-300">0 wasted renders</span>
         </div>
-        <svg viewBox="0 0 820 235" className="h-auto w-full" role="img" aria-label="Memoized isolation">
+        <div className="overflow-x-auto pb-1">
+        <svg viewBox="0 0 820 235" className="h-auto w-full min-w-[580px]" role="img" aria-label="Memoized isolation">
           {/* Active left branch ONLY */}
           <ConveyorTrack id="mem-ok-l" d="M 410 56 L 210 148" orbColor="#ffffff" durationSec={1.9} orbCount={2} animate={animate} railWidth={10} />
 
@@ -410,6 +429,7 @@ export function MemoizationTopology({ locale, animate, activeStep }: TopologyPro
             {pt ? "Só o Counter atualiza" : "Only Counter updates"}
           </text>
         </svg>
+        </div>
       </div>
     </div>
   );

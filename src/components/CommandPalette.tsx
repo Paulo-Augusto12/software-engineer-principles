@@ -44,7 +44,7 @@ export function CommandPalette({ locale, open, onClose }: CommandPaletteProps) {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-start justify-center bg-[#000000]/80 px-4 pt-24 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-start justify-center bg-[#000000]/80 px-4 pt-16 backdrop-blur-sm sm:pt-24"
       onClick={onClose}
     >
       <div
@@ -52,40 +52,40 @@ export function CommandPalette({ locale, open, onClose }: CommandPaletteProps) {
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center gap-3 border-b border-[#313131] px-4 py-3">
-          <MagnifyingGlass size={18} className="text-zinc-400" />
+          <MagnifyingGlass size={18} className="shrink-0 text-zinc-400" />
           <input
             autoFocus
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder={dict.nav.searchShortcut}
-            className="body-6 w-full bg-transparent text-white placeholder:text-zinc-500 focus:outline-none"
+            className="body-6 w-full min-w-0 bg-transparent text-white placeholder:text-zinc-500 focus:outline-none"
           />
           <button
             type="button"
             onClick={onClose}
             aria-label="Close"
-            className="focus-ring rounded-lg p-1 text-zinc-400 transition-colors duration-300 hover:bg-[#272727] hover:text-white"
+            className="focus-ring shrink-0 rounded-lg p-1 text-zinc-400 transition-colors duration-300 hover:bg-[#272727] hover:text-white"
           >
             <X size={16} />
           </button>
         </div>
 
-        <div className="max-h-96 space-y-1 overflow-y-auto p-2">
+        <div className="max-h-[70vh] space-y-1 overflow-y-auto p-2 sm:max-h-96">
           <button
             type="button"
             onClick={() => navigate(`/${locale}/hub`)}
-            className="focus-ring flex w-full items-center justify-between rounded-lg px-3 py-3 text-left transition-colors duration-300 hover:bg-[#272727]"
+            className="focus-ring flex w-full items-center justify-between gap-2 rounded-lg px-3 py-3 text-left transition-colors duration-300 hover:bg-[#272727]"
           >
-            <div className="flex items-center gap-3">
-              <div className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#313131] bg-[#1f1f1f] text-white">
+            <div className="flex min-w-0 items-center gap-3">
+              <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#313131] bg-[#1f1f1f] text-white">
                 <Cube size={16} />
               </div>
-              <div>
-                <div className="title-4 text-white">{dict.hub.title}</div>
-                <div className="caption-5 text-zinc-400">{dict.hub.dragHint}</div>
+              <div className="min-w-0">
+                <div className="title-4 truncate text-white">{dict.hub.title}</div>
+                <div className="caption-5 truncate text-zinc-400">{dict.hub.dragHint}</div>
               </div>
             </div>
-            <ArrowRight size={16} className="text-zinc-500" />
+            <ArrowRight size={16} className="shrink-0 text-zinc-500" />
           </button>
 
           <div className="my-2 h-px bg-[#313131]" />

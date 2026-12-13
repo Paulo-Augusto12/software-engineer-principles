@@ -47,6 +47,15 @@ export function Navbar({ locale, dbMode }: NavbarProps) {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, []);
 
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = prevOverflow;
+    };
+  }, [mobileOpen]);
+
   const isOverview = pathname === `/${locale}`;
   const isHub = pathname === `/${locale}/hub`;
   const isLab = pathname.startsWith(`/${locale}/lab/`);
@@ -162,7 +171,7 @@ export function Navbar({ locale, dbMode }: NavbarProps) {
       <div
         aria-hidden={!mobileOpen}
         className={cn(
-          "fixed inset-0 z-30 flex flex-col justify-between bg-[#000000]/95 px-6 pb-12 pt-24 backdrop-blur-xl transition-opacity duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] md:hidden",
+          "fixed inset-0 z-30 flex flex-col justify-between overflow-y-auto bg-[#000000]/95 px-6 pb-12 pt-24 backdrop-blur-xl transition-opacity duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] md:hidden",
           mobileOpen ? "pointer-events-auto opacity-100" : "pointer-events-none opacity-0"
         )}
       >

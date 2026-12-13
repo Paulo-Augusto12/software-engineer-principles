@@ -74,9 +74,9 @@ export function VisualFlowDiagram({
   ];
 
   return (
-    <section className="surface-card rounded-2xl p-6">
+    <section className="surface-card rounded-2xl p-4 sm:p-6">
       <div className="flex flex-wrap items-start justify-between gap-4 border-b border-[#313131] pb-4">
-        <div>
+        <div className="min-w-0">
           <p className="caption-4 font-mono text-zinc-400">
             {isPt
               ? "Leitura visual didática · Sem vs. Com"
@@ -90,7 +90,7 @@ export function VisualFlowDiagram({
         <button
           type="button"
           onClick={() => setPaused((v) => !v)}
-          className="button-sm focus-ring inline-flex items-center gap-2 rounded-lg border border-[#313131] bg-[#1f1f1f] px-3 py-2 text-zinc-200 transition-colors duration-300 hover:bg-[#272727] hover:text-white active:scale-[0.98]"
+          className="button-sm focus-ring inline-flex shrink-0 items-center gap-2 rounded-lg border border-[#313131] bg-[#1f1f1f] px-3 py-2 text-zinc-200 transition-colors duration-300 hover:bg-[#272727] hover:text-white active:scale-[0.98]"
         >
           {isAnimating ? (
             <Pause size={14} weight="bold" />
@@ -109,13 +109,19 @@ export function VisualFlowDiagram({
         </button>
       </div>
 
+      <p className="caption-5 mt-4 font-mono text-zinc-500 sm:hidden">
+        {isPt
+          ? "Deslize o diagrama horizontalmente para ver cada etapa em detalhe."
+          : "Swipe the diagram horizontally to inspect every step in detail."}
+      </p>
+
       {/* Dedicated animated topology for this engineering principle */}
-      <div className="mt-6">
+      <div className="mt-4 sm:mt-6">
         {renderTopology(slug, { locale, animate: isAnimating, activeStep })}
       </div>
 
       {/* Interactive step highlight strip */}
-      <div className="mt-4 grid gap-2 sm:grid-cols-5">
+      <div className="mt-4 grid grid-cols-1 gap-2 sm:grid-cols-5">
         {steps.map((s) => {
           const selected = activeStep === s.num;
           return (
