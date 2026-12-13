@@ -45,7 +45,7 @@ export function SceneCanvas({
   return (
     <div
       className={cn(
-        "relative w-full overflow-hidden rounded-2xl border border-[#313131] bg-[#131209]",
+        "relative w-full min-w-0 max-w-full overflow-hidden rounded-2xl border border-[#313131] bg-[#131209]",
         className
       )}
     >

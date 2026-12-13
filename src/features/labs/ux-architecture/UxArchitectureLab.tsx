@@ -88,10 +88,10 @@ export function UxArchitectureLab({ locale }: { locale: Locale }) {
 
   return (
     <div className="space-y-6">
-      <div className="grid gap-6 lg:grid-cols-12">
-        <div className="space-y-3 lg:col-span-6">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+        <div className="min-w-0 space-y-3 lg:col-span-6">
           <UxArchitectureScene3D modernUx={modernUx} streamStage={streamStage} />
-          <div className="grid grid-cols-3 gap-3">
+          <div className="grid grid-cols-3 gap-2 sm:gap-3">
             <div className="glass-panel rounded-xl p-3">
               <div className="text-xs font-mono text-zinc-400">Est. LCP</div>
               <div className={`mt-1 font-mono text-lg font-bold ${modernUx ? "text-emerald-300" : "text-rose-400"}`}>
@@ -114,7 +114,7 @@ export function UxArchitectureLab({ locale }: { locale: Locale }) {
         </div>
 
         {/* Live UX Sandbox + Viewport Switcher */}
-        <div className="glass-panel space-y-4 rounded-2xl p-6 lg:col-span-6">
+        <div className="glass-panel min-w-0 space-y-4 rounded-2xl p-4 sm:p-6 lg:col-span-6">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <button
               type="button"
@@ -219,7 +219,7 @@ export function UxArchitectureLab({ locale }: { locale: Locale }) {
                 </div>
 
                 {/* Optimistic Action Bar */}
-                <div className="flex items-center justify-between pt-1">
+                <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
                   <button
                     type="button"
                     disabled={!modernUx && pendingAction}

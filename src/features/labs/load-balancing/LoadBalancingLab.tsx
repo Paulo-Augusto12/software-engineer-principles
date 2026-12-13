@@ -72,15 +72,15 @@ export function LoadBalancingLab({ locale }: { locale: Locale }) {
 
   return (
     <div className="space-y-6">
-      <div className="grid gap-6 lg:grid-cols-12">
-        <div className="space-y-3 lg:col-span-7">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+        <div className="min-w-0 space-y-3 lg:col-span-7">
           <LoadBalancingScene3D
             nodes={nodes}
             lastTargetId={lastTargetId}
             useLoadBalancer={useLoadBalancer}
             onToggleNode={toggleNodeHealth}
           />
-          <div className="grid grid-cols-3 gap-3">
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
             <div className="glass-panel rounded-xl p-3">
               <div className="text-xs font-mono text-zinc-400">200 Served</div>
               <div className="mt-1 font-mono text-xl font-bold text-emerald-300">{served}</div>
@@ -89,15 +89,15 @@ export function LoadBalancingLab({ locale }: { locale: Locale }) {
               <div className="text-xs font-mono text-zinc-400">503 Downtime</div>
               <div className="mt-1 font-mono text-xl font-bold text-rose-400">{errors503}</div>
             </div>
-            <div className="glass-panel rounded-xl p-3">
+            <div className="glass-panel col-span-2 rounded-xl p-3 sm:col-span-1">
               <div className="text-xs font-mono text-zinc-400">Est. Latency</div>
               <div className="mt-1 font-mono text-xl font-bold text-sky-300">{avgLatency} ms</div>
             </div>
           </div>
         </div>
 
-        <div className="glass-panel space-y-4 rounded-2xl p-6 lg:col-span-5">
-          <div className="flex items-center justify-between gap-2">
+        <div className="glass-panel min-w-0 space-y-4 rounded-2xl p-4 sm:p-6 lg:col-span-5">
+          <div className="flex flex-wrap items-center justify-between gap-2">
             <span className="text-sm font-semibold text-white">
               {locale === "pt" ? "Controle de Cluster" : "Cluster Controls"}
             </span>
@@ -114,7 +114,7 @@ export function LoadBalancingLab({ locale }: { locale: Locale }) {
             </button>
           </div>
 
-          <div className="grid grid-cols-3 gap-2">
+          <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
             {(["round-robin", "least-connections", "weighted"] as const).map((alg) => (
               <button
                 key={alg}
@@ -168,7 +168,7 @@ export function LoadBalancingLab({ locale }: { locale: Locale }) {
                 key={node.id}
                 type="button"
                 onClick={() => toggleNodeHealth(node.id)}
-                className={`flex w-full items-center justify-between rounded-xl border px-3 py-2 text-xs font-mono transition ${
+                className={`flex w-full flex-wrap items-center justify-between gap-2 rounded-xl border px-3 py-2 text-xs font-mono transition ${
                   node.healthy
                     ? "border-[#313131] bg-[#1f1f1f] text-zinc-200 hover:border-orange-400/50"
                     : "border-rose-500/40 bg-rose-500/15 text-rose-200"

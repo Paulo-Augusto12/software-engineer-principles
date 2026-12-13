@@ -116,14 +116,14 @@ export function MemoizationLab({ locale }: { locale: Locale }) {
 
   return (
     <div className="space-y-6">
-      <div className="grid gap-6 lg:grid-cols-12">
-        <div className="space-y-3 lg:col-span-7">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+        <div className="min-w-0 space-y-3 lg:col-span-7">
           <MemoizationScene3D
             memoEnabled={memoEnabled}
             cascadeTick={cascadeTick}
             lastReRenderedSubtree={lastTriggeredSubtree}
           />
-          <div className="grid grid-cols-3 gap-3">
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
             <div className="glass-panel rounded-xl p-3">
               <div className="text-xs font-mono text-zinc-400">Parent Commits</div>
               <div className="mt-1 font-mono text-xl font-bold text-sky-300">
@@ -140,7 +140,7 @@ export function MemoizationLab({ locale }: { locale: Locale }) {
                 {subtreeCommits}
               </div>
             </div>
-            <div className="glass-panel rounded-xl p-3">
+            <div className="glass-panel col-span-2 rounded-xl p-3 sm:col-span-1">
               <div className="text-xs font-mono text-zinc-400">Last Calc Time</div>
               <div className="mt-1 font-mono text-xl font-bold text-white">
                 {memoEnabled && !lastTriggeredSubtree ? "0.00 ms" : `${activeComputed.computeMs} ms`}
@@ -149,8 +149,8 @@ export function MemoizationLab({ locale }: { locale: Locale }) {
           </div>
         </div>
 
-        <div className="glass-panel space-y-4 rounded-2xl p-6 lg:col-span-5">
-          <div className="flex items-center justify-between gap-2">
+        <div className="glass-panel min-w-0 space-y-4 rounded-2xl p-4 sm:p-6 lg:col-span-5">
+          <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2 text-sm font-semibold text-white">
               <Cpu className="h-4 w-4 text-sky-400" />
               {locale === "pt" ? "Profiler React Ao Vivo" : "Live React Profiler"}

@@ -44,15 +44,15 @@ export function TestingLab({ locale }: { locale: Locale }) {
 
   return (
     <div className="space-y-6">
-      <div className="grid gap-6 lg:grid-cols-12">
-        <div className="space-y-3 lg:col-span-7">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+        <div className="min-w-0 space-y-3 lg:col-span-7">
           <TestingScene3D
             enabledLayers={enabledLayers}
             caughtByLayer={summary.caughtByLayer}
             hasMutant={mutant !== "none"}
           />
-          <div className="grid grid-cols-3 gap-3">
-            <div className="glass-panel rounded-xl p-3">
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+            <div className="glass-panel col-span-2 rounded-xl p-3 sm:col-span-1">
               <div className="text-xs font-mono text-zinc-400">Status</div>
               <div
                 className={`mt-1 font-mono text-sm font-bold ${
@@ -85,10 +85,10 @@ export function TestingLab({ locale }: { locale: Locale }) {
           </div>
         </div>
 
-        <div className="glass-panel space-y-4 rounded-2xl p-6 lg:col-span-5">
+        <div className="glass-panel min-w-0 space-y-4 rounded-2xl p-4 sm:p-6 lg:col-span-5">
           <div>
             <div className="flex items-center gap-2 text-sm font-semibold text-white">
-              <Bug className="h-4 w-4 text-rose-400" />
+              <Bug className="h-4 w-4 shrink-0 text-rose-400" />
               {locale === "pt" ? "1. Injete uma Mutação / Bug" : "1. Inject a Real Bug / Mutant"}
             </div>
             <div className="mt-2.5 space-y-1.5">
@@ -97,14 +97,14 @@ export function TestingLab({ locale }: { locale: Locale }) {
                   key={m.id}
                   type="button"
                   onClick={() => setMutant(m.id)}
-                  className={`flex w-full items-center justify-between rounded-xl border px-3 py-2 text-left text-xs transition ${
+                  className={`flex w-full flex-col items-start gap-1 rounded-xl border px-3 py-2 text-left text-xs transition sm:flex-row sm:items-center sm:justify-between sm:gap-2 ${
                     mutant === m.id
                       ? "border-rose-400 bg-rose-500/20 text-white"
                       : "border-[#313131] bg-[#1f1f1f] text-zinc-300 hover:border-white/25"
                   }`}
                 >
                   <span>{locale === "pt" ? m.labelPt : m.labelEn}</span>
-                  <span className="font-mono text-xs text-zinc-400">{m.id}</span>
+                  <span className="shrink-0 font-mono text-xs text-zinc-400">{m.id}</span>
                 </button>
               ))}
             </div>
@@ -114,13 +114,13 @@ export function TestingLab({ locale }: { locale: Locale }) {
             <div className="text-xs font-semibold text-white mb-2">
               {locale === "pt" ? "2. Ative/Desative Camadas da Pirâmide" : "2. Toggle Testing Pyramid Layers"}
             </div>
-            <div className="grid grid-cols-3 gap-2">
+            <div className="flex flex-wrap gap-2">
               {(["unit", "integration", "e2e"] as const).map((layer) => (
                 <button
                   key={layer}
                   type="button"
                   onClick={() => toggleLayer(layer)}
-                  className={`rounded-xl border px-2 py-2 text-xs font-mono uppercase transition ${
+                  className={`min-w-[92px] flex-1 rounded-xl border px-2 py-2 text-xs font-mono uppercase transition ${
                     enabledLayers[layer]
                       ? "border-emerald-400/50 bg-emerald-500/15 text-emerald-200"
                       : "border-[#313131] bg-[#1f1f1f] text-zinc-500 line-through"
@@ -133,7 +133,7 @@ export function TestingLab({ locale }: { locale: Locale }) {
           </div>
 
           <div className="border-t border-[#313131] pt-3 space-y-1.5">
-            <div className="flex items-center justify-between text-xs font-mono text-zinc-400">
+            <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-zinc-400">
               <span>{locale === "pt" ? "Execução da Suíte" : "Suite Output"}</span>
               {escaped ? (
                 <span className="inline-flex items-center gap-1 text-rose-400">
@@ -155,16 +155,16 @@ export function TestingLab({ locale }: { locale: Locale }) {
                       : "border-rose-500/40 bg-rose-500/15 text-rose-200"
                   }`}
                 >
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="inline-flex items-center gap-2">
+                  <div className="flex items-start justify-between gap-2">
+                    <span className="inline-flex min-w-0 items-start gap-2 break-words">
                       {r.passed ? (
-                        <CheckCircle2 className="h-3.5 w-3.5 text-emerald-400 shrink-0" />
+                        <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-400" />
                       ) : (
-                        <XCircle className="h-3.5 w-3.5 text-rose-400 shrink-0" />
+                        <XCircle className="mt-0.5 h-3.5 w-3.5 shrink-0 text-rose-400" />
                       )}
-                      [{r.layer}] {r.name}
+                      <span className="min-w-0 break-words">[{r.layer}] {r.name}</span>
                     </span>
-                    <span className="text-zinc-400 shrink-0">{r.durationMs}ms</span>
+                    <span className="shrink-0 text-zinc-400">{r.durationMs}ms</span>
                   </div>
                   {r.failureReason && (
                     <div className="mt-1 pl-5 text-xs text-rose-300">{r.failureReason}</div>

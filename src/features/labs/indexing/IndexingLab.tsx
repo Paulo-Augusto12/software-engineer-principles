@@ -67,12 +67,12 @@ export function IndexingLab({ locale }: { locale: Locale }) {
 
   return (
     <div className="space-y-6">
-      <div className="grid gap-6 lg:grid-cols-12">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
         {/* 3D Stage */}
-        <div className="space-y-3 lg:col-span-7">
+        <div className="min-w-0 space-y-3 lg:col-span-7">
           <IndexingScene3D activeMode={activeVisual} scanTick={scanTick} />
           <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#313131] bg-[#181818] px-4 py-2 text-xs font-mono text-zinc-300">
-            <span>
+            <span className="min-w-0 break-words">
               {activeVisual === "seq"
                 ? locale === "pt"
                   ? "Seq Scan: varrendo todas as páginas de disco linearmente O(N)"
@@ -86,7 +86,7 @@ export function IndexingLab({ locale }: { locale: Locale }) {
                     : "Run a query to animate Seq Scan vs. B-Tree in 3D"}
             </span>
             {speedup && (
-              <span className="rounded-full bg-emerald-500/20 px-3 py-0.5 font-semibold text-emerald-300">
+              <span className="shrink-0 rounded-full bg-emerald-500/20 px-3 py-0.5 font-semibold text-emerald-300">
                 {speedup}x {locale === "pt" ? "mais rápido" : "faster"}
               </span>
             )}
@@ -94,7 +94,7 @@ export function IndexingLab({ locale }: { locale: Locale }) {
         </div>
 
         {/* Controls */}
-        <div className="glass-panel flex flex-col justify-between rounded-2xl p-6 lg:col-span-5">
+        <div className="glass-panel flex min-w-0 flex-col justify-between rounded-2xl p-4 sm:p-6 lg:col-span-5">
           <div className="space-y-4">
             <div className="flex items-center gap-2 text-sm font-semibold text-white">
               <Search className="h-4 w-4 text-emerald-400" />
@@ -128,7 +128,7 @@ export function IndexingLab({ locale }: { locale: Locale }) {
               />
             </div>
 
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               <button
                 type="button"
                 disabled={loading}
@@ -175,17 +175,17 @@ export function IndexingLab({ locale }: { locale: Locale }) {
       </div>
 
       {/* Live Telemetry Comparison */}
-      <div className="grid gap-4 md:grid-cols-2">
-        <div className="glass-panel rounded-2xl p-6 border-amber-500/20">
-          <div className="flex items-center justify-between">
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+        <div className="glass-panel min-w-0 rounded-2xl border-amber-500/20 p-4 sm:p-6">
+          <div className="flex items-center justify-between gap-2">
             <span className="text-xs font-mono uppercase text-amber-400">
               {locale === "pt" ? "Sem Índice · Sequential Scan" : "No Index · Sequential Scan"}
             </span>
-            <Gauge className="h-4 w-4 text-amber-400" />
+            <Gauge className="h-4 w-4 shrink-0 text-amber-400" />
           </div>
           {seqResult ? (
             <>
-              <div className="mt-3 grid grid-cols-3 gap-2">
+              <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-3">
                 <div className="rounded-xl bg-[#1f1f1f] p-3">
                   <div className="text-xs font-mono text-zinc-400">Execution</div>
                   <div className="mt-0.5 font-mono text-lg font-bold text-amber-300">
@@ -198,7 +198,7 @@ export function IndexingLab({ locale }: { locale: Locale }) {
                     {seqResult.rowsScanned.toLocaleString()}
                   </div>
                 </div>
-                <div className="rounded-xl bg-[#1f1f1f] p-3">
+                <div className="col-span-2 rounded-xl bg-[#1f1f1f] p-3 sm:col-span-1">
                   <div className="text-xs font-mono text-zinc-400">Plan</div>
                   <div className="mt-0.5 font-mono text-xs font-bold text-amber-200">
                     {seqResult.planNodeType}
@@ -216,16 +216,16 @@ export function IndexingLab({ locale }: { locale: Locale }) {
           )}
         </div>
 
-        <div className="glass-panel rounded-2xl p-6 border-emerald-500/20">
-          <div className="flex items-center justify-between">
+        <div className="glass-panel min-w-0 rounded-2xl border-emerald-500/20 p-4 sm:p-6">
+          <div className="flex items-center justify-between gap-2">
             <span className="text-xs font-mono uppercase text-emerald-400">
               {locale === "pt" ? "Com Índice · B-Tree Index Scan" : "With Index · B-Tree Index Scan"}
             </span>
-            <Zap className="h-4 w-4 text-emerald-400" />
+            <Zap className="h-4 w-4 shrink-0 text-emerald-400" />
           </div>
           {idxResult ? (
             <>
-              <div className="mt-3 grid grid-cols-3 gap-2">
+              <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-3">
                 <div className="rounded-xl bg-[#1f1f1f] p-3">
                   <div className="text-xs font-mono text-zinc-400">Execution</div>
                   <div className="mt-0.5 font-mono text-lg font-bold text-emerald-300">
@@ -238,7 +238,7 @@ export function IndexingLab({ locale }: { locale: Locale }) {
                     {idxResult.rowsScanned.toLocaleString()}
                   </div>
                 </div>
-                <div className="rounded-xl bg-[#1f1f1f] p-3">
+                <div className="col-span-2 rounded-xl bg-[#1f1f1f] p-3 sm:col-span-1">
                   <div className="text-xs font-mono text-zinc-400">Plan</div>
                   <div className="mt-0.5 font-mono text-xs font-bold text-emerald-200">
                     {idxResult.planNodeType}

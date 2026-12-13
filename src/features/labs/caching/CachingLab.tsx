@@ -79,10 +79,10 @@ export function CachingLab({ locale }: { locale: Locale }) {
 
   return (
     <div className="space-y-6">
-      <div className="grid gap-6 lg:grid-cols-12">
-        <div className="space-y-3 lg:col-span-7">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+        <div className="min-w-0 space-y-3 lg:col-span-7">
           <CachingScene3D lastSource={lastSource} ttlRatio={ttlRatio} pulseId={pulseId} />
-          <div className="grid grid-cols-4 gap-3">
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
             <div className="glass-panel rounded-xl p-3">
               <div className="text-xs font-mono text-zinc-400">Hit Ratio</div>
               <div className="mt-1 font-mono text-lg font-bold text-emerald-300">{stats.hitRate}%</div>
@@ -95,7 +95,7 @@ export function CachingLab({ locale }: { locale: Locale }) {
             </div>
             <div className="glass-panel rounded-xl p-3">
               <div className="text-xs font-mono text-zinc-400">Last Source</div>
-              <div className="mt-1 font-mono text-xs font-bold text-purple-300">{lastSource}</div>
+              <div className="mt-1 break-words font-mono text-xs font-bold text-purple-300">{lastSource}</div>
             </div>
             <div className="glass-panel rounded-xl p-3">
               <div className="text-xs font-mono text-zinc-400">TTL Left</div>
@@ -106,8 +106,8 @@ export function CachingLab({ locale }: { locale: Locale }) {
           </div>
         </div>
 
-        <div className="glass-panel space-y-4 rounded-2xl p-6 lg:col-span-5">
-          <div className="flex items-center justify-between">
+        <div className="glass-panel min-w-0 space-y-4 rounded-2xl p-4 sm:p-6 lg:col-span-5">
+          <div className="flex flex-wrap items-center justify-between gap-2">
             <span className="text-sm font-semibold text-white">
               {locale === "pt" ? "Controle de Cache-Aside" : "Cache-Aside Controls"}
             </span>
@@ -128,7 +128,7 @@ export function CachingLab({ locale }: { locale: Locale }) {
             <label className="text-xs font-mono text-zinc-400">
               {locale === "pt" ? "Chave do Relatório (Região)" : "Report Cache Key (Region)"}
             </label>
-            <div className="mt-2 grid grid-cols-2 gap-2">
+            <div className="mt-2 grid grid-cols-1 gap-2 sm:grid-cols-2">
               {(["latam", "north-america", "europe", "apac"] as const).map((r) => (
                 <button
                   key={r}
@@ -206,7 +206,7 @@ export function CachingLab({ locale }: { locale: Locale }) {
                 history.map((item) => (
                   <div
                     key={item.id}
-                    className="flex items-center justify-between rounded-lg bg-[#1f1f1f] px-3 py-2 font-mono text-xs"
+                    className="flex flex-wrap items-center justify-between gap-2 rounded-lg bg-[#1f1f1f] px-3 py-2 font-mono text-xs"
                   >
                     <span
                       className={

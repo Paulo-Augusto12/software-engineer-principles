@@ -83,15 +83,15 @@ export function IdempotencyLab({ locale }: { locale: Locale }) {
 
   return (
     <div className="space-y-6">
-      <div className="grid gap-6 lg:grid-cols-12">
-        <div className="space-y-3 lg:col-span-7">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+        <div className="min-w-0 space-y-3 lg:col-span-7">
           <IdempotencyScene3D
             protectedMode={useIdempotency}
             chargeCount={payments.length}
             replayedCount={replayedCount}
           />
-          <div className="grid grid-cols-3 gap-3">
-            <div className="glass-panel rounded-xl p-3">
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+            <div className="glass-panel col-span-2 rounded-xl p-3 sm:col-span-1">
               <div className="text-xs font-mono text-zinc-400">
                 {locale === "pt" ? "Total Cobrado" : "Total Charged"}
               </div>
@@ -122,8 +122,8 @@ export function IdempotencyLab({ locale }: { locale: Locale }) {
           </div>
         </div>
 
-        <div className="glass-panel space-y-4 rounded-2xl p-6 lg:col-span-5">
-          <div className="flex items-center justify-between gap-2">
+        <div className="glass-panel min-w-0 space-y-4 rounded-2xl p-4 sm:p-6 lg:col-span-5">
+          <div className="flex flex-wrap items-center justify-between gap-2">
             <span className="text-sm font-semibold text-white">
               {locale === "pt" ? "Simulador de Checkout ($149)" : "Checkout Simulator ($149)"}
             </span>
@@ -216,15 +216,15 @@ export function IdempotencyLab({ locale }: { locale: Locale }) {
                 payments.map((p, idx) => (
                   <div
                     key={p.id}
-                    className={`flex items-center justify-between rounded-lg border px-3 py-2 font-mono text-xs ${
+                    className={`flex flex-wrap items-center justify-between gap-2 rounded-lg border px-3 py-2 font-mono text-xs ${
                       idx > 0 && !p.idempotencyKey
                         ? "border-rose-500/35 bg-rose-500/10 text-rose-200"
                         : "border-[#313131] bg-[#1f1f1f] text-zinc-200"
                     }`}
                   >
-                    <span>{p.id}</span>
-                    <span className="text-zinc-400">{p.idempotencyKey ?? "NO_KEY"}</span>
-                    <span className="font-semibold">${(p.amountCents / 100).toFixed(2)}</span>
+                    <span className="truncate">{p.id}</span>
+                    <span className="truncate text-zinc-400">{p.idempotencyKey ?? "NO_KEY"}</span>
+                    <span className="shrink-0 font-semibold">${(p.amountCents / 100).toFixed(2)}</span>
                   </div>
                 ))
               )}

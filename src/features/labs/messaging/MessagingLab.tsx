@@ -58,15 +58,15 @@ export function MessagingLab({ locale }: { locale: Locale }) {
 
   return (
     <div className="space-y-6">
-      <div className="grid gap-6 lg:grid-cols-12">
-        <div className="space-y-3 lg:col-span-7">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+        <div className="min-w-0 space-y-3 lg:col-span-7">
           <MessagingScene3D
             asyncMode={asyncMode}
             queueDepth={broker.queue.length}
             dlqDepth={broker.dlq.length}
             workerCount={workerCount}
           />
-          <div className="grid grid-cols-4 gap-3">
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
             <div className="glass-panel rounded-xl p-3">
               <div className="text-xs font-mono text-zinc-400">API Latency</div>
               <div
@@ -100,8 +100,8 @@ export function MessagingLab({ locale }: { locale: Locale }) {
           </div>
         </div>
 
-        <div className="glass-panel space-y-4 rounded-2xl p-6 lg:col-span-5">
-          <div className="flex items-center justify-between gap-2">
+        <div className="glass-panel min-w-0 space-y-4 rounded-2xl p-4 sm:p-6 lg:col-span-5">
+          <div className="flex flex-wrap items-center justify-between gap-2">
             <span className="inline-flex items-center gap-2 text-sm font-semibold text-white">
               <Layers className="h-4 w-4 text-teal-400" />
               {locale === "pt" ? "Fila & Workers" : "Queue & Workers"}

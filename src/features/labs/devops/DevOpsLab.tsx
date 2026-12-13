@@ -44,10 +44,10 @@ export function DevOpsLab({ locale }: { locale: Locale }) {
 
   return (
     <div className="space-y-6">
-      <div className="grid gap-6 lg:grid-cols-12">
-        <div className="space-y-3 lg:col-span-7">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+        <div className="min-w-0 space-y-3 lg:col-span-7">
           <DevOpsScene3D sim={sim} activeStageIndex={activeStageIndex} />
-          <div className="grid grid-cols-4 gap-3">
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
             <div className="glass-panel rounded-xl p-3">
               <div className="text-xs font-mono text-zinc-400">Active Prod</div>
               <div className="mt-1 font-mono text-lg font-bold text-sky-300">
@@ -83,19 +83,19 @@ export function DevOpsLab({ locale }: { locale: Locale }) {
           </div>
         </div>
 
-        <div className="glass-panel space-y-4 rounded-2xl p-6 lg:col-span-5">
+        <div className="glass-panel min-w-0 space-y-4 rounded-2xl p-4 sm:p-6 lg:col-span-5">
           <div className="flex items-center gap-2 text-sm font-semibold text-white">
-            <GitCommitHorizontal className="h-4 w-4 text-pink-400" />
+            <GitCommitHorizontal className="h-4 w-4 shrink-0 text-pink-400" />
             {locale === "pt" ? "Pipeline CI/CD & Estratégia de Deploy" : "CI/CD Pipeline & Rollout Strategy"}
           </div>
 
-          <div className="grid grid-cols-3 gap-2">
+          <div className="flex flex-wrap gap-2">
             {(["recreate", "blue-green", "canary"] as const).map((st) => (
               <button
                 key={st}
                 type="button"
                 onClick={() => setStrategy(st)}
-                className={`rounded-xl border px-2 py-2 text-xs font-mono transition ${
+                className={`min-w-[92px] flex-1 rounded-xl border px-2 py-2 text-xs font-mono transition ${
                   strategy === st
                     ? "border-pink-400 bg-pink-500/20 text-white"
                     : "border-[#313131] bg-[#1f1f1f] text-zinc-400 hover:text-white"
@@ -107,23 +107,23 @@ export function DevOpsLab({ locale }: { locale: Locale }) {
           </div>
 
           <div className="space-y-2">
-            <label className="flex cursor-pointer items-center justify-between rounded-xl border border-[#313131] bg-[#1f1f1f] px-3 py-2 text-xs text-zinc-200">
+            <label className="flex cursor-pointer items-center justify-between gap-3 rounded-xl border border-[#313131] bg-[#1f1f1f] px-3 py-2 text-xs text-zinc-200">
               <span>{locale === "pt" ? "Quebrar teste unitário no CI" : "Break unit test in CI"}</span>
               <input
                 type="checkbox"
                 checked={injectTestFailure}
                 onChange={(e) => setInjectTestFailure(e.target.checked)}
-                className="accent-rose-500"
+                className="shrink-0 accent-rose-500"
               />
             </label>
 
-            <label className="flex cursor-pointer items-center justify-between rounded-xl border border-[#313131] bg-[#1f1f1f] px-3 py-2 text-xs text-zinc-200">
+            <label className="flex cursor-pointer items-center justify-between gap-3 rounded-xl border border-[#313131] bg-[#1f1f1f] px-3 py-2 text-xs text-zinc-200">
               <span>{locale === "pt" ? "Injetar anomalia na v1.5.0 em produção" : "Inject prod anomaly in v1.5.0"}</span>
               <input
                 type="checkbox"
                 checked={injectProdBug}
                 onChange={(e) => setInjectProdBug(e.target.checked)}
-                className="accent-amber-500"
+                className="shrink-0 accent-amber-500"
               />
             </label>
           </div>

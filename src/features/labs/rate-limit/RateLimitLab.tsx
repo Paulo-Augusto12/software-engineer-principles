@@ -85,15 +85,15 @@ export function RateLimitLab({ locale }: { locale: Locale }) {
 
   return (
     <div className="space-y-6">
-      <div className="grid gap-6 lg:grid-cols-12">
-        <div className="space-y-3 lg:col-span-7">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+        <div className="min-w-0 space-y-3 lg:col-span-7">
           <RateLimitScene3D
             capacity={capacity}
             remaining={remaining}
             lastStatus={lastStatus}
             enabled={enabled}
           />
-          <div className="grid grid-cols-3 gap-3">
+          <div className="grid grid-cols-3 gap-2 sm:gap-3">
             <div className="glass-panel rounded-xl p-3">
               <div className="text-xs font-mono text-zinc-400">HTTP 200 OK</div>
               <div className="mt-1 font-mono text-xl font-bold text-emerald-300">{accepted}</div>
@@ -109,8 +109,8 @@ export function RateLimitLab({ locale }: { locale: Locale }) {
           </div>
         </div>
 
-        <div className="glass-panel space-y-4 rounded-2xl p-6 lg:col-span-5">
-          <div className="flex items-center justify-between">
+        <div className="glass-panel min-w-0 space-y-4 rounded-2xl p-4 sm:p-6 lg:col-span-5">
+          <div className="flex flex-wrap items-center justify-between gap-2">
             <span className="text-sm font-semibold text-white">
               {locale === "pt" ? "Gateway Rate Limiter" : "Gateway Rate Limiter"}
             </span>
@@ -234,7 +234,7 @@ export function RateLimitLab({ locale }: { locale: Locale }) {
               <div className="text-zinc-500">Waiting for request...</div>
             ) : (
               Object.entries(lastHeaders).map(([k, v]) => (
-                <div key={k} className="flex justify-between">
+                <div key={k} className="flex flex-wrap justify-between gap-1">
                   <span className="text-sky-400">{k}:</span>
                   <span className={v.includes("429") ? "text-rose-400 font-bold" : "text-zinc-200"}>
                     {v}
