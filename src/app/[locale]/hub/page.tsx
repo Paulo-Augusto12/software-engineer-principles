@@ -23,8 +23,8 @@ export default function HubPage({
     <Suspense
       fallback={
         <div className="mx-auto max-w-6xl space-y-6 px-4 py-8 sm:px-6">
-          <div className="h-10 w-64 animate-pulse rounded-xl bg-[#181818]" />
-          <div className="h-[520px] w-full animate-pulse rounded-2xl bg-[#181818]" />
+          <div className="h-10 w-64 max-w-full animate-pulse rounded-xl bg-[#181818]" />
+          <div className="h-[360px] w-full animate-pulse rounded-2xl bg-[#181818] sm:h-[460px] lg:h-[520px]" />
         </div>
       }
     >
