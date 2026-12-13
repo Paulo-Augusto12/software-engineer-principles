@@ -106,38 +106,73 @@ export const DICTIONARIES = {
       openLab: "Abrir lab",
       proofTitle: "Teste online agora ou rode localmente em um comando",
       proofSubtitle:
-        "O repositório sobe sem Docker usando o motor em memória, ou conecta em PostgreSQL local e NeonDB para consultas reais em 50.000 linhas.",
-      zeroConfigTitle: "Rodar sem configuração",
+        "Todo este site tem código aberto e foi estruturado para você clonar, rodar e auditar localmente no seu editor. Ele sobe sem Docker pelo motor em memória, ou conecta em PostgreSQL local e NeonDB para medir consultas reais em 50.000 linhas.",
+      proofRepoCta: "Ver repositório no GitHub",
+      proofInspectTitle: "O que você pode abrir e inspecionar localmente",
+      proofInspectItems: [
+        {
+          path: "src/core/engines/",
+          detail:
+            "Motores puros de Rate Limiter, Cache LRU com TTL, Load Balancer, fila com DLQ, mutação de testes e pipeline CI/CD.",
+        },
+        {
+          path: "src/app/api/labs/",
+          detail:
+            "Endpoints reais com EXPLAIN ANALYZE no PostgreSQL, chaves de idempotência com UNIQUE e cabeçalhos HTTP 429.",
+        },
+        {
+          path: "src/infra/db/",
+          detail:
+            "Schema Drizzle ORM, script de seed com 50.000 registros e alternância automática entre NeonDB, Postgres local e modo em memória.",
+        },
+        {
+          path: "tests/unit/",
+          detail:
+            "Suíte Vitest executável com npm run test para validar cada algoritmo e cenário de falha na sua máquina.",
+        },
+      ],
+      zeroConfigTitle: "Clonar, rodar e analisar sem configuração",
       zeroConfigDesc:
-        "Funciona logo após clonar, com todas as rotas de API, simulações e a suíte Vitest rodando localmente.",
-      dockerTitle: "Rodar com PostgreSQL real ou NeonDB",
+        "Suba o projeto inteiro na sua máquina sem variáveis de ambiente nem Docker. Todas as rotas de API, cenas 3D e testes Vitest funcionam logo após o npm install.",
+      dockerTitle: "Conectar PostgreSQL real ou NeonDB",
       dockerDesc:
-        "Sobe o container local ou conecta na URL do NeonDB (ajustado para caber com folga nos limites gratuitos de 1 GB e 100 CU horas).",
+        "Suba o Postgres 16 pelo Docker Compose ou informe uma URL do NeonDB (ajustado para os limites gratuitos de 1 GB e 100 CU horas) e audite planos EXPLAIN ANALYZE reais.",
       faqTitle: "Perguntas frequentes",
       faqs: [
         {
+          q: "Posso rodar e analisar este site localmente na minha máquina?",
+          a: "Sim. Todo o código fonte fica aberto no GitHub para você clonar, navegar pelas pastas e testar mudanças no seu editor. Basta rodar npm install e npm run dev para subir a aplicação completa sem banco externo nem variáveis de ambiente; se quiser auditar os planos reais em 50.000 registros, suba o PostgreSQL com Docker Compose e execute npm run test para validar os motores.",
+          repoLinkLabel: "Abrir repositório no GitHub",
+        },
+        {
           q: "Preciso criar conta ou configurar banco para testar?",
           a: "Não. Tudo roda direto no navegador sem login. Quem clona o repositório também executa npm run dev sem variáveis de ambiente, porque a camada de dados ativa automaticamente o modo local determinístico.",
+          repoLinkLabel: "",
         },
         {
           q: "As consultas de índice e idempotência são reais ou simuladas?",
           a: "Quando a variável DATABASE_URL aponta para NeonDB ou Postgres via Docker, as rotas executam EXPLAIN ANALYZE real em 50.000 registros e persistem chaves de idempotência com constraint UNIQUE. Sem banco configurado, o mesmo endpoint roda o algoritmo real em memória.",
+          repoLinkLabel: "",
         },
         {
           q: "Como o projeto respeita os limites gratuitos do NeonDB?",
           a: "A tabela de benchmark foi desenhada com colunas compactas que ocupam cerca de 12 MB dos 1 GB disponíveis. O driver HTTP serverless não mantém conexões ociosas e não existe polling em background, deixando o compute hibernar entre visitas.",
+          repoLinkLabel: "",
         },
         {
           q: "As animações 3D funcionam bem em notebook comum ou celular?",
           a: "Sim. Cada cena carrega sob demanda por rota com DPR limitado e existe alternância para esquema 2D no mapa principal, além de respeito automático à preferência de movimento reduzido do sistema.",
+          repoLinkLabel: "",
         },
         {
           q: "Consigo entender os conceitos mesmo sem conhecer a cena 3D?",
           a: "Sim. Cada laboratório inclui um diagrama animado exclusivo comparando o fluxo sem e com o princípio, uma legenda visual da cena 3D, explicação direta do funcionamento e três cenários reais de produção.",
+          repoLinkLabel: "",
         },
         {
           q: "Que testes automatizados acompanham o repositório?",
           a: "O diretório tests/unit cobre os motores de Token Bucket, Sliding Window, Cache LRU com TTL, Load Balancer, fila com DLQ, mutação de testes, pipeline CI e deduplicação de idempotência, executados também no GitHub Actions.",
+          repoLinkLabel: "",
         },
       ],
       finalCtaTitle: "Pronto para testar o sistema de verdade?",
@@ -165,11 +200,20 @@ export const DICTIONARIES = {
       codeLocation: "Arquivo real no repositório",
       prevLab: "Anterior",
       nextLab: "Próximo",
+      allLabs: "Todos os labs",
+      hideAllLabs: "Fechar mapa",
+      jumpToLab: "Ir direto para outro laboratório",
+      exploreMoreLabs: "Continue explorando os outros laboratórios",
+      exploreMoreSubtitle:
+        "Alterne para qualquer um dos 10 princípios sem voltar para a tela inicial.",
     },
     footer: {
       tagline: "Engenharia Viva · Laboratório interativo de arquitetura",
-      privacy: "Privacidade",
-      terms: "Termos",
+      developedByPrefix: "Desenvolvido com",
+      developedBySuffix: "por Paulo Augusto",
+      portfolio: "Portfólio",
+      linkedin: "LinkedIn",
+      github: "GitHub",
       hub: "Mapa 3D",
       labs: "Laboratórios",
     },
@@ -279,38 +323,73 @@ export const DICTIONARIES = {
       openLab: "Open lab",
       proofTitle: "Test online now or run locally in one command",
       proofSubtitle:
-        "The repo boots with zero Docker setup via an in memory engine, or connects to local PostgreSQL and NeonDB for live 50,000 row queries.",
-      zeroConfigTitle: "Run with zero configuration",
+        "This entire site is open source and structured so you can clone, run, and inspect every module in your own editor. It boots without Docker through the in memory engine, or connects to local PostgreSQL and NeonDB for live 50,000 row queries.",
+      proofRepoCta: "View repository on GitHub",
+      proofInspectTitle: "What you can inspect locally after cloning",
+      proofInspectItems: [
+        {
+          path: "src/core/engines/",
+          detail:
+            "Pure implementations of Rate Limiter, TTL LRU Cache, Load Balancer, DLQ queue, mutation testing, and CI/CD pipeline.",
+        },
+        {
+          path: "src/app/api/labs/",
+          detail:
+            "Live API routes running PostgreSQL EXPLAIN ANALYZE, UNIQUE idempotency keys, and HTTP 429 responses.",
+        },
+        {
+          path: "src/infra/db/",
+          detail:
+            "Drizzle ORM schema, 50,000 row seed script, and automatic switching across NeonDB, local Postgres, and in memory mode.",
+        },
+        {
+          path: "tests/unit/",
+          detail:
+            "Vitest suite runnable via npm run test to verify every algorithm and failure scenario on your machine.",
+        },
+      ],
+      zeroConfigTitle: "Clone, run, and inspect with zero setup",
       zeroConfigDesc:
-        "Works immediately after cloning, including every API route, 3D stage, and the full Vitest unit suite.",
-      dockerTitle: "Run with live PostgreSQL or NeonDB",
+        "Boot the full application locally without environment variables or Docker. Every API route, 3D stage, and Vitest suite works right after npm install.",
+      dockerTitle: "Connect live PostgreSQL or NeonDB",
       dockerDesc:
-        "Spins up local Postgres 16 or connects to NeonDB (sized cleanly inside the free 1 GB storage and 100 CU hour limits).",
+        "Spin up Postgres 16 through Docker Compose or point to NeonDB (sized cleanly inside the free 1 GB and 100 CU hour tier) to audit real EXPLAIN ANALYZE plans.",
       faqTitle: "Frequently asked questions",
       faqs: [
         {
+          q: "Can I run and inspect this site locally on my machine?",
+          a: "Yes. The complete source code is open on GitHub so you can clone it, read every file, and experiment in your own editor. Running npm install and npm run dev boots the entire site without an external database or environment variables; whenever you want to audit real 50,000 row query plans, start PostgreSQL with Docker Compose and run npm run test to verify the engines.",
+          repoLinkLabel: "Open repository on GitHub",
+        },
+        {
           q: "Do I need an account or database setup to test it?",
           a: "No. Everything runs directly in the browser with no login. If you clone the repo, npm run dev starts with no environment variables because the data layer falls back to a deterministic local engine.",
+          repoLinkLabel: "",
         },
         {
           q: "Are the indexing and idempotency demos real or mocked?",
           a: "When DATABASE_URL points to NeonDB or local Docker Postgres, the routes execute real EXPLAIN ANALYZE queries on 50,000 rows and persist idempotency keys under a UNIQUE primary key. Without a database URL, the same routes run the algorithm in memory.",
+          repoLinkLabel: "",
         },
         {
           q: "How does the app stay inside NeonDB free tier limits?",
           a: "The benchmark table stays compact at roughly 12 MB out of the 1 GB storage cap. Using the serverless HTTP driver with zero background polling lets Neon auto suspend between visits.",
+          repoLinkLabel: "",
         },
         {
           q: "Do the 3D scenes work smoothly on laptops and phones?",
           a: "Yes. Every WebGL scene lazy loads per route with clamped pixel ratios, the main map includes a 2D schematic toggle, and animations respect reduced motion preferences.",
+          repoLinkLabel: "",
         },
         {
           q: "Can I follow each concept without interpreting the 3D scene alone?",
           a: "Yes. Every lab includes a dedicated animated diagram comparing the naive and hardened flows, a 3D visual legend, a plain explanation of how it works, and three real production scenarios.",
+          repoLinkLabel: "",
         },
         {
           q: "What automated tests come with the repository?",
           a: "tests/unit verifies the Token Bucket, Sliding Window, TTL LRU cache, Load Balancer failover, message broker DLQ, mutation test runner, CI pipeline simulator, and idempotency deduplication, backed by GitHub Actions CI.",
+          repoLinkLabel: "",
         },
       ],
       finalCtaTitle: "Ready to put the architecture through its paces?",
@@ -338,11 +417,20 @@ export const DICTIONARIES = {
       codeLocation: "Source file in repository",
       prevLab: "Previous",
       nextLab: "Next",
+      allLabs: "All labs",
+      hideAllLabs: "Hide map",
+      jumpToLab: "Jump directly to another lab",
+      exploreMoreLabs: "Keep exploring other labs",
+      exploreMoreSubtitle:
+        "Switch straight to any of the 10 principles without returning to the home page.",
     },
     footer: {
       tagline: "Living Engineering · Interactive software architecture lab",
-      privacy: "Privacy",
-      terms: "Terms",
+      developedByPrefix: "Built with",
+      developedBySuffix: "by Paulo Augusto",
+      portfolio: "Portfolio",
+      linkedin: "LinkedIn",
+      github: "GitHub",
       hub: "3D Map",
       labs: "Labs",
     },

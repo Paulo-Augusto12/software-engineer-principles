@@ -5,12 +5,15 @@ import dynamic from "next/dynamic";
 import Link from "next/link";
 import {
   ArrowRight,
+  ArrowUpRight,
   CaretDown,
   ChartLineUp,
   CheckCircle,
   Code,
   Cube,
   Database,
+  FolderOpen,
+  GithubLogo,
   SlidersHorizontal,
   Terminal,
   XCircle,
@@ -26,6 +29,7 @@ import { getDictionary } from "@/i18n/dictionaries";
 import { ScrollReveal } from "@/components/ScrollReveal";
 import { TaglineReveal } from "@/components/TaglineReveal";
 import { cn } from "@/lib/cn";
+import { PROJECT_LINKS } from "@/lib/links";
 
 const LivingArchitectureCanvas = dynamic(
   () =>
@@ -178,8 +182,8 @@ export function LandingView({ locale }: { locale: Locale }) {
         </div>
 
         {/* Hero Interactive 3D Architecture Sandbox + Live Inspector */}
-        <div className="mt-12 grid gap-6 lg:grid-cols-12">
-          <div className="relative lg:col-span-8">
+        <div className="mt-12 grid grid-cols-1 gap-6 lg:grid-cols-12">
+          <div className="relative min-w-0 lg:col-span-8">
             <LivingArchitectureCanvas
               locale={locale}
               selectedSector={previewSector}
@@ -204,7 +208,7 @@ export function LandingView({ locale }: { locale: Locale }) {
             </div>
           </div>
 
-          <aside className="surface-card flex flex-col justify-between rounded-2xl p-6 lg:col-span-4">
+          <aside className="surface-card flex min-w-0 flex-col justify-between rounded-2xl p-4 sm:p-6 lg:col-span-4">
             <div>
               <div className="flex items-center justify-between gap-2">
                 <span className="caption-4 font-mono text-zinc-400">
@@ -512,11 +516,11 @@ export function LandingView({ locale }: { locale: Locale }) {
                     </p>
                   </div>
 
-                  <div className="mt-6 flex items-center justify-between border-t border-[#313131] pt-4">
+                  <div className="mt-6 flex items-center justify-between gap-3 border-t border-[#313131] pt-4">
                     <span className="caption-4 text-zinc-300">
                       {pickText(principle.impactHeadline, locale)}
                     </span>
-                    <span className="button-xsm inline-flex items-center gap-1 text-white transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-1">
+                    <span className="button-xsm inline-flex shrink-0 items-center gap-1 text-white transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-1">
                       <span>{dict.landing.openLab}</span>
                       <ArrowRight size={14} weight="bold" />
                     </span>
@@ -531,32 +535,46 @@ export function LandingView({ locale }: { locale: Locale }) {
       {/* Local setup and verification */}
       <section className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
         <ScrollReveal>
-          <div className="max-w-[680px]">
-            <h2 className="heading-3 text-white">{dict.landing.proofTitle}</h2>
-            <p className="body-3 mt-4 text-zinc-400">
-              {dict.landing.proofSubtitle}
-            </p>
+          <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+            <div className="max-w-[680px]">
+              <h2 className="heading-3 text-white">{dict.landing.proofTitle}</h2>
+              <p className="body-3 mt-4 text-zinc-400">
+                {dict.landing.proofSubtitle}
+              </p>
+            </div>
+
+            <a
+              href={PROJECT_LINKS.githubRepo}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="button-sm focus-ring inline-flex w-fit shrink-0 items-center gap-2 rounded-lg border border-[#313131] bg-[#1f1f1f] px-3 py-2 text-white transition-[transform,background-color] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-[#272727] active:scale-[0.98]"
+            >
+              <GithubLogo size={18} weight="regular" />
+              <span>{dict.landing.proofRepoCta}</span>
+              <ArrowUpRight size={14} weight="bold" />
+            </a>
           </div>
 
-          <div className="mt-10 grid gap-6 md:grid-cols-2">
-            <article className="surface-card rounded-2xl p-6">
+          <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2">
+            <article className="surface-card min-w-0 rounded-2xl p-4 sm:p-6">
               <div className="flex items-center gap-2 text-white">
-                <Terminal size={20} weight="regular" />
+                <Terminal size={20} weight="regular" className="shrink-0" />
                 <h3 className="title-2">{dict.landing.zeroConfigTitle}</h3>
               </div>
               <p className="body-6 mt-2 text-zinc-400">
                 {dict.landing.zeroConfigDesc}
               </p>
               <pre className="caption-4 mt-4 overflow-x-auto rounded-lg border border-[#313131] bg-[#131209] p-4 font-mono text-zinc-200">
-{`npm install
-npm run test
+{`git clone ${PROJECT_LINKS.githubClone}
+cd software-engineer-principles
+npm install && npm run test
 npm run dev`}
               </pre>
             </article>
 
-            <article className="surface-card rounded-2xl p-6">
+            <article className="surface-card min-w-0 rounded-2xl p-4 sm:p-6">
               <div className="flex items-center gap-2 text-white">
-                <Database size={20} weight="regular" />
+                <Database size={20} weight="regular" className="shrink-0" />
                 <h3 className="title-2">{dict.landing.dockerTitle}</h3>
               </div>
               <p className="body-6 mt-2 text-zinc-400">
@@ -569,6 +587,38 @@ npm run db:push && npm run db:seed`}
               </pre>
             </article>
           </div>
+
+          <article className="surface-card mt-6 rounded-2xl p-4 sm:p-6">
+            <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+              <div className="flex items-center gap-2 text-white">
+                <FolderOpen size={20} weight="regular" className="shrink-0" />
+                <h3 className="title-2">{dict.landing.proofInspectTitle}</h3>
+              </div>
+              <a
+                href={PROJECT_LINKS.githubRepo}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="caption-4 focus-ring inline-flex max-w-full items-center gap-1 rounded-lg font-mono text-zinc-300 transition-colors duration-300 hover:text-white"
+              >
+                <span className="break-all">Paulo-Augusto12/software-engineer-principles</span>
+                <ArrowUpRight size={14} weight="bold" className="shrink-0" />
+              </a>
+            </div>
+
+            <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
+              {dict.landing.proofInspectItems.map((item) => (
+                <div
+                  key={item.path}
+                  className="min-w-0 rounded-lg border border-[#313131] bg-[#131209] p-4"
+                >
+                  <div className="caption-3 break-words font-mono text-white">
+                    {item.path}
+                  </div>
+                  <p className="body-6 mt-2 text-zinc-400">{item.detail}</p>
+                </div>
+              ))}
+            </div>
+          </article>
         </ScrollReveal>
       </section>
 
@@ -605,6 +655,18 @@ npm run db:push && npm run db:seed`}
                   {isOpen && (
                     <div className="border-t border-[#313131] px-6 py-4">
                       <p className="body-6 text-zinc-400">{item.a}</p>
+                      {item.repoLinkLabel && (
+                        <a
+                          href={PROJECT_LINKS.githubRepo}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="button-sm focus-ring mt-4 inline-flex items-center gap-2 rounded-lg border border-[#313131] bg-[#1f1f1f] px-3 py-2 text-white transition-[transform,background-color] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-[#272727] active:scale-[0.98]"
+                        >
+                          <GithubLogo size={16} weight="regular" />
+                          <span>{item.repoLinkLabel}</span>
+                          <ArrowUpRight size={14} weight="bold" />
+                        </a>
+                      )}
                     </div>
                   )}
                 </div>
@@ -617,7 +679,7 @@ npm run db:push && npm run db:seed`}
       {/* Final CTA */}
       <section className="mx-auto max-w-6xl px-4 pb-24 pt-12 sm:px-6">
         <ScrollReveal>
-          <div className="surface-card rounded-2xl p-8 sm:p-12">
+          <div className="surface-card rounded-2xl p-6 sm:p-12">
             <h2 className="heading-3 max-w-[680px] text-white">
               {dict.landing.finalCtaTitle}
             </h2>

@@ -4,6 +4,7 @@ import { LOCALES, isLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 import { getDbRuntimeInfo } from "@/infra/db/client";
 import { Navbar } from "@/components/Navbar";
+import { Footer } from "@/components/Footer";
 
 export function generateStaticParams() {
   return LOCALES.map((locale) => ({ locale }));
@@ -38,6 +39,8 @@ async function LocaleShell({
       <main id="main-content" className="flex-1 pb-16 pt-24">
         {children}
       </main>
+
+      <Footer locale={locale} />
     </div>
   );
 }
