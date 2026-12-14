@@ -180,7 +180,7 @@ export function MessagingTopology({ locale, animate, activeStep }: TopologyProps
           <span className="caption-5 font-mono text-emerald-300">24 ms API · Async</span>
         </div>
         <div className="overflow-x-auto pb-1">
-        <svg viewBox="0 0 820 280" className="h-auto w-full min-w-[580px]" role="img" aria-label="Async queue and workers">
+        <svg viewBox="0 0 820 296" className="h-auto w-full min-w-[580px]" role="img" aria-label="Async queue and workers">
           {/* Producer -> Broker */}
           <ConveyorTrack id="msg-enq" d="M 155 120 L 315 120" orbColor="#10b981" durationSec={1.6} orbCount={2} animate={animate} />
           {/* Fast 202 Accepted return arc right back to client */}
@@ -206,7 +206,7 @@ export function MessagingTopology({ locale, animate, activeStep }: TopologyProps
           <text x="215" y="28" textAnchor="middle" fill="#6ee7b7" fontSize="12" fontWeight="600">
             {pt ? "HTTP 202 Accepted (24 ms)" : "HTTP 202 Accepted (24 ms)"}
           </text>
-          <text x="580" y="246" textAnchor="middle" fill="#fda4af" fontSize="11.5">
+          <text x="390" y="280" textAnchor="middle" fill="#fda4af" fontSize="12">
             {pt ? "Mensagens venenosas isoladas sem travar os workers" : "Poison payloads isolated without stalling workers"}
           </text>
         </svg>
